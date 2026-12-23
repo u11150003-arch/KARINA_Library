@@ -25,7 +25,7 @@ jobs:
         run: node --test tests/sync-notion.test.mjs
 
       - name: Sync books and download images from public Notion database
-        run: node scripts/sync-notion.mjs
+        run: node scripts/sync-notion.mjs  # also re-embeds assets via scripts/embed-assets.mjs
 
       - name: Commit and push updates if Notion content changed
         run: |

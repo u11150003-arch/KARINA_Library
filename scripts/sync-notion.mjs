@@ -557,18 +557,59 @@ async function main() {
     books: syncedBooks,
   };
 
-  fs.writeFileSync(booksJsonPath, JSON.stringify(payload, null, 2) + '\n');
+  // Enrich YouTube entries (original title + thumbnail) so the site can show link cards.
+  await enrichYouTube(syncedBooks, booksJsonPath);
+  // Normalize variant glyphs so every line renders in one consistent TC font
+  const normalized = JSON.stringify(payload, null, 2).replace(/爲/g, '為').replace(/説/g, '說');
+  fs.writeFileSync(booksJsonPath, normalized + '\n');
   console.log(`[sync] Wrote ${booksJsonPath} (${syncedBooks.length} books).`);
 
-  // Also update inline fallback data inside index.html if marker comments exist
-  const indexHtmlPath = path.join(ROOT_DIR, 'index.html');
-  if (fs.existsSync(indexHtmlPath)) {
-    const html = fs.readFileSync(indexHtmlPath, 'utf8');
-    const markerRegex = /\/\* __NOTION_DATA_START__ \*\/[\s\S]*?\/\* __NOTION_DATA_END__ \*\//;
-    if (markerRegex.test(html)) {
-      const replacement = `/* __NOTION_DATA_START__ */\n    const FALLBACK_LIBRARY_DATA = ${JSON.stringify(payload, null, 2)};\n    /* __NOTION_DATA_END__ */`;
-      fs.writeFileSync(indexHtmlPath, html.replace(markerRegex, replacement));
-      console.log('[sync] Updated inline FALLBACK_LIBRARY_DATA inside index.html.');
+  // Refresh inline fallback data + base64 embedded images inside index.html
+  const { embedLibraryDataIntoHtml } = await import('./embed-assets.mjs');
+  embedLibraryDataIntoHtml();
+}
+
+async function enrichYouTube(books, booksJsonPath) {
+  const cache = new Map();
+  try {
+    const prev = JSON.parse(fs.readFileSync(booksJsonPath, 'utf8'));
+    for (const b of prev.books || []) {
+      for (const it of [...(b.sources || []), ...(b.karinaMentions || [])]) {
+        const y = it.youtube;
+        if (y && y.originalTitle && y.thumbnail) cache.set(y.videoId || y.playlistId, y);
+      }
+    }
+  } catch {}
+  const dir = path.join(ROOT_DIR, 'assets', 'mentions');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const b of books) {
+    // Bare YouTube link stubs duplicate the source card; drop them.
+    b.karinaMentions = (b.karinaMentions || []).filter(
+      (m) => !(/youtu\.?be/.test(m.url || '') && (!m.zh || m.zh === '‣') && !(m.images || []).length)
+    );
+    for (const it of [...(b.sources || []), ...(b.karinaMentions || [])]) {
+      const y = it.youtube;
+      if (!y) continue;
+      const id = y.videoId || y.playlistId;
+      const hit = cache.get(id);
+      if (hit) {
+        y.originalTitle = hit.originalTitle; y.channel = hit.channel; y.thumbnail = hit.thumbnail;
+      }
+      if (y.originalTitle && y.thumbnail && fs.existsSync(path.join(ROOT_DIR, y.thumbnail))) continue;
+      try {
+        const r = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(y.watchUrl)}&format=json`);
+        if (!r.ok) throw new Error(`oembed ${r.status}`);
+        const j = await r.json();
+        y.originalTitle = j.title; y.channel = j.author_name;
+        const tr = await fetch(j.thumbnail_url);
+        if (tr.ok) {
+          const file = `yt-${id}.jpg`;
+          fs.writeFileSync(path.join(dir, file), Buffer.from(await tr.arrayBuffer()));
+          y.thumbnail = `assets/mentions/${file}`;
+        }
+      } catch (e) {
+        console.warn(`[warn] YouTube enrich failed for ${id}: ${e.message}`);
+      }
     }
   }
 }

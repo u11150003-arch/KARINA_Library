@@ -479,10 +479,9 @@
     }
 
     .book-cloth-label {
-      background: rgba(251, 249, 244, 0.88);
-      background-image: var(--tex-paper);
-      padding: 12px 10px;
-      border: 1px solid rgba(37, 36, 34, 0.12);
+      background: transparent;
+      padding: 12px 4px;
+      border: 0;
     }
 
     .cover-edition-pill {
@@ -1724,7 +1723,7 @@
   <script>
     /* __NOTION_DATA_START__ */
     const FALLBACK_LIBRARY_DATA = {
-  "syncedAt": "2026-12-23T02:40:17.934Z",
+  "syncedAt": "2026-12-23T07:51:48.167Z",
   "notionUrl": "https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079",
   "title": "KARINA Library",
   "subtitle": "劉知珉閱讀專區｜陸續整理她曾閱覽過的作品",
@@ -2609,19 +2608,13 @@
 
     function renderPhysicalBookHTML(book, { allowShelfToggle = true } = {}) {
       const covers = book.covers || [];
-      const coverIdx = activeCoverIndexByBook[book.id] || 0;
+      const coverIdx = 0;
       const rawSrc = covers[coverIdx] || covers[0] || '';
       const activeSrc = resolveAsset(rawSrc);
       const hasDualCovers = covers.length > 1;
       const cleanAuthor = (book.author || '').split(/[／/]/)[0].trim();
 
-      const toggleBadge =
-        allowShelfToggle && hasDualCovers
-          ? `<span role="button" tabindex="0" class="cover-edition-pill"
-               onclick="toggleBookEdition(event, '${escapeHtml(book.id)}')"
-               onkeydown="if(event.key==='Enter'||event.key===' '){toggleBookEdition(event, '${escapeHtml(book.id)}')}"
-               title="切換台版／原版封面">${coverIdx === 0 ? '原版封' : '台版封'}</span>`
-          : '';
+      const toggleBadge = '';
 
       return `
         <div class="physical-book" role="button" tabindex="0"
@@ -2652,7 +2645,7 @@
       const innerPages = getMiniBookInnerPages(book);
       const pageState = miniBookPageByBook[book.id] || 0;
       const covers = book.covers || [];
-      const coverIdx = activeCoverIndexByBook[book.id] || 0;
+      const coverIdx = 0;
       const activeSrc = resolveAsset(covers[coverIdx] || covers[0] || '');
       const cleanAuthor = (book.author || '').split(/[／/]/)[0].trim();
 
@@ -3154,16 +3147,8 @@
         syncMobileLeafVisibility(false);
 
         const covers = book.covers || [];
-        const coverIdx = activeCoverIndexByBook[book.id] || 0;
-        const editionToggleHTML =
-          covers.length > 1
-            ? `
-              <div class="edition-switcher" role="group" aria-label="切換書封版本">
-                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 0}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 0)">台灣譯本封面</button>
-                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 1}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 1)">韓／日原版封面</button>
-              </div>
-            `
-            : '';
+        const coverIdx = 0;
+        const editionToggleHTML = '';
 
         leftBody.innerHTML = `
           <div class="titlepage-cover-stage">
