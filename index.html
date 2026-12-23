@@ -4,733 +4,2188 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KARINA Library｜劉知珉閱讀專區</title>
-  <!-- 引入指定字型：Chocolate Classical Sans (中)、Carme (英)、Gothic A1 (韓) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Carme&family=Chocolate+Classical+Sans&family=Gothic+A1:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Carme"', '"Chocolate Classical Sans"', '"Gothic A1"', 'sans-serif'],
-          },
-          colors: {
-            canvas: '#F8F9FB',
-            surface: '#FFFFFF',
-            ink: '#18181B',
-            muted: '#71717A',
-          }
-        }
-      }
-    }
-  </script>
+  <meta name="description" content="KARINA Library 劉知珉閱讀專區 — 陸續整理她曾閱覽過的書籍與作品，包含雙版本書封、知珉提及出處影音與讀後節錄。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23252422' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19'/%3E%3Cpath d='M8 7h6'/%3E%3Cpath d='M8 11h4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Carme&family=Chocolate+Classical+Sans&family=Gothic+A1:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Carme', 'Chocolate Classical Sans', 'Gothic A1', sans-serif;
-      background-color: #F8F9FB;
-      color: #18181B;
-      -webkit-font-smoothing: antialiased;
+    :root {
+      /* 日系清新文青色票 (DESIGN.md) */
+      --bg-room: #F6F4EF;
+      --bg-header: rgba(246, 244, 239, 0.88);
+      --bg-paper: #FCFBF8;
+      --bg-paper-verso: #F8F5EE;
+      --bg-inset: #EFECE4;
+      --bg-inset-hover: #E7E3D9;
+      --cloth-board: #DDD6C8;
+
+      --ink-primary: #252422;
+      --ink-secondary: #57534E;
+      --ink-muted: #6E6A63;
+      --accent-moss: #5B685E;
+      --accent-moss-soft: rgba(91, 104, 94, 0.11);
+
+      --wood-top: #ECE6DA;
+      --wood-face: #DFD7C7;
+      --wood-edge: #C9BFA9;
+
+      --border-hairline: rgba(37, 36, 34, 0.10);
+      --border-strong: rgba(37, 36, 34, 0.18);
+
+      --font-sans: 'Carme', 'Chocolate Classical Sans', 'Gothic A1', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Shippori Mincho', 'Chocolate Classical Sans', 'Gothic A1', serif;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    /* 正面書封立體質感與微浮動效果 */
-    .book-front {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: rgba(91, 104, 94, 0.18);
+      color: var(--ink-primary);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-room);
+      color: var(--ink-primary);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      background-color: var(--bg-room);
+      background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 253, 249, 0.85) 0%, rgba(246, 244, 239, 0) 75%);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-moss);
+      outline-offset: 2px;
+    }
+
+    /* 細緻紙感捲軸 */
+    .paper-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(87, 83, 78, 0.24) transparent;
+    }
+    .paper-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .paper-scroll::-webkit-scrollbar-thumb {
+      background: rgba(87, 83, 78, 0.24);
+      border-radius: 999px;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 頂部閱讀室導覽列 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
       position: relative;
+      width: 220px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      font-size: 0.78rem;
+      background: var(--bg-inset);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--ink-primary);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+    .search-input:focus {
+      outline: none;
+      background: var(--bg-paper);
+      border-color: var(--border-strong);
+    }
+
+    .view-segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(37, 36, 34, 0.08);
+    }
+
+    .quiet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .quiet-btn:hover {
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+    }
+
+    /* 篩選與館藏摘要列 */
+    .SubBar {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--accent-moss);
+      border-color: var(--accent-moss);
+      color: #FCFBF8;
+    }
+
+    .collection-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collection-meta strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .mobile-search-wrap {
+      display: none;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 24px 0;
+    }
+
+    /* 主書架空間 */
+    .library-main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 56px;
+    }
+
+    .shelf-unit {
+      padding-top: 18px;
+      margin-bottom: 48px;
+    }
+
+    .shelf-books-row {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 196px));
+      justify-content: space-around;
+      align-items: end;
+      gap: 28px;
+      padding: 0 24px;
+    }
+
+    /* 擬真實體書材質 (DESIGN.md Section 3) */
+    .book-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .physical-book {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.44;
       cursor: pointer;
       user-select: none;
-      box-shadow:
-        -3px 0 6px rgba(0, 0, 0, 0.08),
-        0 10px 20px -6px rgba(24, 24, 27, 0.22);
+      border: 0;
+      padding: 0;
+      background: transparent;
+      text-align: left;
+      transform: translate3d(0, 0, 0);
+      transition: transform 220ms var(--ease-out);
     }
-    /* 書封左側裝訂壓痕與光澤 */
-    .book-front::after {
+
+    /* 右側與上緣真實書頁切口厚度 (Fore-Edge Paper Stack) */
+    .book-cover-board {
+      position: relative;
+      width: calc(100% - 7px);
+      height: 100%;
+      border-radius: 2px 5px 5px 2px;
+      overflow: hidden;
+      background-color: var(--cloth-board);
+      /* 多層米白書頁切口與柔和立體落影（不混用厚邊框，單次宣告高度層次） */
+      box-shadow:
+        1px -1px 0 #F7F4EC,
+        2px -1px 0 #E6E0D3,
+        3px -2px 0 #F5F2EA,
+        4px -2px 0 #E1DBD0,
+        5px -2px 0 #F2EFE6,
+        6px -3px 0 #D5CEC0,
+        7px -3px 1px rgba(37, 36, 34, 0.16),
+        -2px 6px 14px rgba(37, 36, 34, 0.13),
+        0 12px 22px -8px rgba(37, 36, 34, 0.22);
+      transition: box-shadow 220ms var(--ease-out);
+    }
+
+    .book-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-inset);
+      transition: opacity 200ms ease;
+    }
+
+    /* 精裝／平裝左側裝訂書溝 (French Groove) 與霧面紙張漫射光 */
+    .book-cover-board::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.32) 0%,
-        rgba(0, 0, 0, 0.14) 3.5%,
-        rgba(255, 255, 255, 0.18) 6%,
-        rgba(255, 255, 255, 0) 20%,
-        rgba(0, 0, 0, 0.06) 100%
-      );
       pointer-events: none;
-      border-radius: inherit;
-    }
-    .book-front-wrapper:hover .book-front {
-      transform: translateY(-10px) scale(1.025);
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.42) 0%,
+          rgba(255, 255, 255, 0.12) 1.6%,
+          rgba(28, 25, 21, 0.20) 3.4%,
+          rgba(28, 25, 21, 0.05) 4.8%,
+          rgba(255, 255, 255, 0.26) 5.8%,
+          rgba(255, 255, 255, 0.03) 14%,
+          rgba(255, 253, 248, 0) 68%,
+          rgba(28, 25, 21, 0.07) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(255, 255, 255, 0) 12%,
+          rgba(28, 25, 21, 0.06) 100%
+        );
       box-shadow:
-        -4px 0 8px rgba(0, 0, 0, 0.1),
-        0 20px 30px -8px rgba(24, 24, 27, 0.28);
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(28, 25, 21, 0.12);
     }
 
-    /* 現代極簡白橡木層板 */
-    .shelf-plank {
-      height: 14px;
-      background: linear-gradient(180deg, #F1EFEA 0%, #E2DDD2 65%, #CBC2B0 100%);
-      border-radius: 3px;
-      box-shadow: 0 10px 18px -6px rgba(24, 24, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      position: relative;
-    }
-    .shelf-plank::after {
+    /* 書底與木層板接觸暗影 */
+    .physical-book::after {
       content: '';
       position: absolute;
-      left: 20px;
-      right: 20px;
+      left: 3%;
+      right: 4%;
       bottom: -5px;
-      height: 5px;
-      background: radial-gradient(ellipse at center, rgba(24, 24, 27, 0.12) 0%, transparent 75%);
+      height: 8px;
+      background: radial-gradient(ellipse at center, rgba(37, 36, 34, 0.22) 0%, rgba(37, 36, 34, 0) 74%);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes modalReveal {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @media (hover: hover) and (pointer: fine) {
+      .physical-book:hover {
+        transform: translate3d(0, -8px, 0) rotate(-0.55deg);
+      }
+      .physical-book:hover .book-cover-board {
+        box-shadow:
+          1px -1px 0 #F7F4EC,
+          2px -1px 0 #E6E0D3,
+          3px -2px 0 #F5F2EA,
+          4px -2px 0 #E1DBD0,
+          5px -2px 0 #F2EFE6,
+          6px -3px 0 #D5CEC0,
+          7px -3px 1px rgba(37, 36, 34, 0.18),
+          -4px 16px 24px -6px rgba(37, 36, 34, 0.20),
+          0 22px 30px -10px rgba(37, 36, 34, 0.24);
+      }
+      .physical-book:hover::after {
+        opacity: 0.55;
+        transform: scaleX(0.92);
+      }
     }
-    .modal-animate {
-      animation: modalReveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    /* 無圖片時之和紙布紋文庫書封 */
+    .book-cloth-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 18px 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-cloth-label {
+      background: rgba(252, 251, 248, 0.86);
+      padding: 12px 10px;
+      border: 1px solid rgba(37, 36, 34, 0.12);
+    }
+
+    /* 書腰風極簡雙版本切換籤 (台版 / 原版) */
+    .cover-edition-pill {
+      position: absolute;
+      right: 13px;
+      bottom: 8px;
+      z-index: 3;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(252, 251, 248, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: var(--ink-secondary);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(37, 36, 34, 0.12);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .cover-edition-pill:hover {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+    }
+
+    /* 淺白樺／檜木原木層板 */
+    .hinoki-plank {
+      position: relative;
+      height: 15px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--wood-top) 0%, var(--wood-face) 62%, var(--wood-edge) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        0 10px 18px -8px rgba(37, 36, 34, 0.16);
+    }
+
+    .shelf-captions-row {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 196px));
+      justify-content: space-around;
+      align-items: start;
+      gap: 28px;
+      padding: 12px 24px 0;
+    }
+
+    .book-caption {
+      text-align: center;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .book-caption-orig {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-caption-zh {
+      margin: 3px 0 0;
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-caption-meta {
+      margin: 2px 0 0;
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+    }
+
+    /* 藏書目錄視圖 (Catalog List/Grid) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .catalog-card {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 200ms var(--ease-out), border-color 200ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .catalog-card:hover {
+        transform: translate3d(0, -3px, 0);
+        border-color: var(--border-strong);
+      }
+    }
+
+    .catalog-thumb {
+      width: 84px;
+      flex-shrink: 0;
+    }
+
+    .catalog-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .catalog-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    .catalog-orig {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .catalog-author {
+      margin: 6px 0 0;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .catalog-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       立體雙頁攤開文庫本閱讀器 (Open-Book Spread Modal)
+       ===================================================================== */
+    .reader-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(32, 30, 27, 0.44);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .reader-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .open-book-shell {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      align-items: stretch;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+      opacity: 0;
+      transition: transform 260ms var(--ease-out), opacity 240ms var(--ease-out);
+    }
+
+    .reader-backdrop.is-open .open-book-shell {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    /* 外層亞麻精裝硬殼書皮 + 左右疊頁切口 */
+    .open-book-frame {
+      flex: 1;
+      min-width: 0;
+      background: var(--cloth-board);
+      padding: 7px 9px;
+      border-radius: 10px;
+      box-shadow: 0 28px 60px -16px rgba(24, 22, 19, 0.38);
+      position: relative;
+    }
+
+    .open-book-pages {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      height: min(78vh, 660px);
+      min-height: 500px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--bg-paper);
+      /* 左右真實疊頁邊緣 */
+      box-shadow:
+        -3px 0 0 #EFECE3,
+        -5px 0 0 #E0DAD0,
+        3px 0 0 #EFECE3,
+        5px 0 0 #E0DAD0;
+    }
+
+    /* 中央書縫立體陰影 (Center Spine Gutter) */
+    .open-book-pages::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(37, 36, 34, 0) 0%,
+        rgba(37, 36, 34, 0.045) 38%,
+        rgba(37, 36, 34, 0.12) 50%,
+        rgba(255, 255, 255, 0.45) 53%,
+        rgba(37, 36, 34, 0.03) 66%,
+        rgba(37, 36, 34, 0) 100%
+      );
+      z-index: 4;
+    }
+
+    .book-leaf {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      padding: 28px 34px 22px;
+      position: relative;
+    }
+
+    .book-leaf-left {
+      background: var(--bg-paper-verso);
+      border-right: 1px solid rgba(37, 36, 34, 0.08);
+    }
+
+    .book-leaf-right {
+      background: var(--bg-paper);
+    }
+
+    .leaf-running-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .leaf-body {
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+    }
+
+    .leaf-Turned {
+      animation: pageLeafFade 210ms var(--ease-out);
+    }
+
+    @keyframes pageLeafFade {
+      from {
+        opacity: 0.35;
+        transform: translate3d(4px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .leaf-folio {
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-serif);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* 書側低彩度紙質索引書籤 (Bookmark Index Tabs) */
+    .bookmark-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 26px;
+      margin-left: -2px;
+      z-index: 6;
+    }
+
+    .bookmark-tab {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      border: 1px solid var(--border-strong);
+      border-left: 0;
+      background: #ECE8DF;
+      color: var(--ink-secondary);
+      padding: 14px 9px;
+      border-radius: 0 7px 7px 0;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out);
+    }
+    .bookmark-tab:hover {
+      background: #F5F2EA;
+      color: var(--ink-primary);
+    }
+    .bookmark-tab[aria-selected="true"] {
+      background: var(--accent-moss);
+      border-color: var(--accent-moss);
+      color: #FCFBF8;
+      transform: translate3d(3px, 0, 0);
+    }
+
+    .close-book-btn {
+      margin-top: auto;
+      margin-bottom: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 0 7px 7px 0;
+      border: 1px solid var(--border-strong);
+      border-left: 0;
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .close-book-btn:hover {
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+    }
+
+    /* 扉頁內容元件 */
+    .titlepage-cover-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 14px;
+    }
+
+    .titlepage-book-wrap {
+      width: 168px;
+    }
+
+    .edition-switcher {
+      margin-top: 14px;
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .edition-btn {
+      border: 0;
+      background: transparent;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .edition-btn[aria-pressed="true"] {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(37, 36, 34, 0.08);
+    }
+
+    .titlepage-heading {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .titlepage-heading h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .titlepage-heading p {
+      margin: 5px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    /* 圖書館藏書票表格 (Library Colophon Card) */
+    .colophon-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: rgba(246, 244, 239, 0.55);
+      padding: 16px 18px;
+    }
+
+    .colophon-title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .colophon-dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      row-gap: 9px;
+      column-gap: 12px;
+      font-size: 0.79rem;
+    }
+
+    .colophon-dl dt {
+      color: var(--ink-muted);
+    }
+
+    .colophon-dl dd {
+      margin: 0;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .resource-group-title {
+      margin: 20px 0 9px;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .resource-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .resource-link-row:hover {
+      background: var(--bg-paper-verso);
+      border-color: var(--border-strong);
+    }
+
+    .resource-domain {
+      font-size: 0.70rem;
+      color: var(--ink-muted);
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-inset);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    /* 知珉共讀跨頁 */
+    .quote-paper-card {
+      padding: 15px 16px;
+      border-radius: 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 12px;
+    }
+
+    .quote-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .quote-ko {
+      margin: 0 0 8px;
+      font-size: 0.80rem;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .quote-zh {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    .media-card {
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 10px;
+    }
+
+    .media-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .media-card-title {
+      margin: 0;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    .media-card-sub {
+      margin: 3px 0 0;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .media-actions {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .video-embed-box {
+      margin-top: 10px;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1C1B19;
+      border: 1px solid var(--border-hairline);
+    }
+    .video-embed-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .mention-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mention-photo-btn {
+      padding: 0;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-inset);
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+      display: block;
+      transition: border-color 180ms ease, transform 180ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mention-photo-btn:hover {
+        border-color: var(--border-strong);
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+    .mention-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 讀後節錄分頁閱讀器 */
+    .chapter-toc-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .chapter-pill {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .chapter-pill[aria-current="true"] {
+      background: var(--accent-moss);
+      border-color: var(--accent-moss);
+      color: #FCFBF8;
+    }
+
+    .excerpt-chapter-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .excerpt-prose {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.92;
+      color: var(--ink-primary);
+      white-space: pre-line;
+      letter-spacing: 0.015em;
+    }
+
+    .page-turn-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .page-turn-btn:hover:not(:disabled) {
+      background: var(--bg-inset);
+      color: var(--ink-primary);
+    }
+    .page-turn-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* 圖片放大檢視 Lightbox & 同步資訊視窗 */
+    .lightbox-backdrop, .sync-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 22, 19, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox-backdrop.is-open, .sync-modal-backdrop.is-open {
+      display: flex;
+    }
+    .lightbox-img {
+      max-width: min(92vw, 960px);
+      max-height: 86vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: var(--bg-paper);
+    }
+
+    .sync-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 24px 48px -12px rgba(24, 22, 19, 0.28);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(252, 251, 248, 0.6);
+      padding: 22px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links a:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* 手機與平板響應式：自動轉為單頁文庫本翻閱 */
+    @media (max-width: 860px) {
+      .search-box {
+        display: none;
+      }
+      .mobile-search-wrap {
+        display: block;
+      }
+      .shelf-books-row, .shelf-captions-row {
+        padding-left: 8px;
+        padding-right: 8px;
+        gap: 18px;
+      }
+      .reader-backdrop {
+        padding: 10px;
+      }
+      .open-book-shell {
+        flex-direction: column;
+      }
+      .bookmark-rail {
+        flex-direction: row;
+        order: -1;
+        padding-top: 0;
+        margin-left: 0;
+        margin-bottom: -2px;
+        padding-left: 10px;
+        align-items: center;
+      }
+      .bookmark-tab {
+        writing-mode: horizontal-tb;
+        border: 1px solid var(--border-strong);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        padding: 8px 13px;
+        letter-spacing: 0.04em;
+      }
+      .bookmark-tab[aria-selected="true"] {
+        transform: translate3d(0, -2px, 0);
+      }
+      .close-book-btn {
+        margin: 0 10px 0 auto;
+        border: 1px solid var(--border-strong);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        width: 34px;
+        height: 34px;
+      }
+      .open-book-frame {
+        width: 100%;
+        max-width: 100%;
+      }
+      .open-book-pages {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        height: min(80vh, 640px);
+      }
+      .open-book-pages::after {
+        display: none;
+      }
+      .book-leaf {
+        padding: 20px 20px 16px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .book-leaf-left.is-mobile-hidden,
+      .book-leaf-right.is-mobile-hidden {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 120ms !important;
+      }
+      .physical-book:hover,
+      .catalog-card:hover,
+      .open-book-shell {
+        transform: none !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- 頂部極簡導覽列 -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-zinc-200/70">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center text-sm tracking-wider shadow-sm">
-          KL
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19" />
+            <path d="M8 7h6" />
+            <path d="M8 11h4" />
+          </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-normal tracking-tight text-zinc-900">KARINA Library</h1>
-            <span class="hidden sm:inline-block text-xs text-zinc-300">|</span>
-            <span class="hidden sm:inline-block text-xs text-zinc-500 tracking-wide">劉知珉閱讀專區</span>
-          </div>
+        <div class="brand-titles">
+          <h1>KARINA Library</h1>
+          <p id="librarySubtitle" class="brand-subtitle">劉知珉閱讀專區｜陸續整理她曾閱覽過的作品</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5">
-        <div class="relative hidden md:block w-56">
-          <input id="searchInput" type="text" placeholder="搜尋書名、作者、佳句..."
-            class="w-full pl-9 pr-3 py-1.5 bg-zinc-100/80 hover:bg-zinc-100 focus:bg-white border border-transparent focus:border-zinc-300 rounded-full text-xs text-zinc-800 placeholder-zinc-400 outline-none transition" />
-          <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      <div class="header-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
           </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋書名、原文、作者或書摘…" aria-label="搜尋書名、原文、作者或書摘" />
         </div>
 
-        <div class="bg-zinc-100 p-1 rounded-full flex items-center text-xs">
-          <button id="btnShelfView" onclick="switchView('shelf')" class="px-3.5 py-1.5 rounded-full bg-white text-zinc-900 shadow-sm transition">
-            書櫃視圖
-          </button>
-          <button id="btnGridView" onclick="switchView('grid')" class="px-3.5 py-1.5 rounded-full text-zinc-500 hover:text-zinc-900 transition">
-            卡片列表
-          </button>
+        <div class="view-segmented" role="group" aria-label="檢視模式切換">
+          <button id="btnShelfView" type="button" class="seg-btn" aria-pressed="true" onclick="switchView('shelf')">書架陳列</button>
+          <button id="btnCatalogView" type="button" class="seg-btn" aria-pressed="false" onclick="switchView('catalog')">藏書一覽</button>
         </div>
 
-        <button onclick="openManageModal()" class="px-3.5 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs tracking-wide transition shadow-sm flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        <button type="button" class="quiet-btn" onclick="openSyncModal()" title="檢視 Notion 自動同步狀態">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
           </svg>
-          <span>管理書庫</span>
+          <span>Notion 同步</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 標籤篩選與資訊列 -->
-  <section class="max-w-6xl w-full mx-auto px-5 sm:px-8 pt-6 pb-2">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div id="tagFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+  <!-- 手機版搜尋框 -->
+  <div class="mobile-search-wrap">
+    <input id="searchInputMobile" class="search-input" type="search" placeholder="搜尋書名、原文、作者或書摘…" aria-label="搜尋書名、原文、作者或書摘" />
+  </div>
 
-      <div class="flex items-center gap-4 text-xs text-zinc-500 shrink-0">
-        <span>收錄書籍 <strong id="statCount" class="text-zinc-900 font-normal ml-0.5">0</strong> 冊</span>
-        <span>•</span>
-        <span>點擊書封查看完整節錄與來源</span>
-      </div>
-    </div>
-
-    <div class="mt-3 md:hidden">
-      <input id="searchInputMobile" type="text" placeholder="搜尋書名、作者、佳句..."
-        class="w-full px-4 py-2 bg-white border border-zinc-200 rounded-full text-xs text-zinc-800 placeholder-zinc-400 outline-none" />
+  <!-- 分類篩選與館藏冊數 -->
+  <section class="SubBar" aria-label="館藏分類篩選">
+    <div id="tagFilterBar" class="filter-chips no-scrollbar"></div>
+    <div class="collection-meta">
+      <span>館藏 <strong id="statCount">0</strong> 冊</span>
+      <span aria-hidden="true">·</span>
+      <span>點擊書本即可攤開翻閱</span>
     </div>
   </section>
 
-  <!-- 主內容區 -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-6">
-    <!-- 正面書封木質層板書櫃視圖 -->
-    <div id="shelfViewContainer" class="space-y-14"></div>
-    <!-- 卡片列表視圖 -->
-    <div id="gridViewContainer" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+  <!-- 主書架與目錄區 -->
+  <main class="library-main">
+    <div id="shelfViewContainer"></div>
+    <div id="catalogViewContainer" class="catalog-grid" style="display: none;"></div>
   </main>
 
   <!-- 頁尾 -->
-  <footer class="border-t border-zinc-200/70 bg-white py-6 mt-12">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
-      <div>KARINA Library｜劉知珉閱讀專區 Archive</div>
-      <div class="flex items-center gap-4">
-        <a href="https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079" target="_blank" class="hover:text-zinc-700 transition underline underline-offset-4">Notion 原始資料庫</a>
-        <button onclick="resetDefaultData()" class="hover:text-zinc-700 transition">還原預設書單</button>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>KARINA Library｜劉知珉閱讀專區</div>
+      <div class="footer-links">
+        <span id="footerSyncLabel">與 Notion 自動連動更新</span>
+        <a id="footerNotionLink" href="https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079" target="_blank" rel="noopener">前往 Notion 原始書庫</a>
       </div>
     </div>
   </footer>
 
-  <!-- 書籍詳細資訊彈窗 -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-zinc-950/45 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" onclick="closeDetailModal(event)">
-    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-zinc-100 flex flex-col modal-animate" onclick="event.stopPropagation()">
-      <div class="px-6 py-4 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/60">
-        <div id="modalTags" class="flex flex-wrap items-center gap-1.5"></div>
-        <div class="flex items-center gap-2">
-          <button id="modalEditBtn" class="text-xs px-3 py-1.5 rounded-full border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition">編輯此書</button>
-          <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full hover:bg-zinc-200/70 flex items-center justify-center text-zinc-500 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
+  <!-- 立體雙頁攤開翻書閱讀器 -->
+  <div id="bookReaderModal" class="reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerAriaTitle" onclick="handleReaderBackdropClick(event)">
+    <div class="open-book-shell" onclick="event.stopPropagation()">
+      <div class="open-book-frame">
+        <div id="openBookPages" class="open-book-pages">
+          <!-- 左頁 (Verso) -->
+          <section id="bookLeafLeft" class="book-leaf book-leaf-left">
+            <header class="leaf-running-head">
+              <span id="leftRunningHead">扉頁</span>
+              <span id="leftRunningSub"></span>
+            </header>
+            <div id="leftLeafBody" class="leaf-body paper-scroll"></div>
+            <footer id="leftLeafFolio" class="leaf-folio"></footer>
+          </section>
+
+          <!-- 右頁 (Recto) -->
+          <section id="bookLeafRight" class="book-leaf book-leaf-right">
+            <header class="leaf-running-head">
+              <span id="rightRunningHead">館藏卡</span>
+              <span id="rightRunningSub"></span>
+            </header>
+            <div id="rightLeafBody" class="leaf-body paper-scroll"></div>
+            <footer id="rightLeafFolio" class="leaf-folio"></footer>
+          </section>
         </div>
       </div>
 
-      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
-        <div class="flex flex-col sm:flex-row gap-6">
-          <div class="w-36 sm:w-44 shrink-0 mx-auto sm:mx-0">
-            <div id="modalCoverWrapper" class="aspect-[2/3] rounded-xl overflow-hidden shadow-lg border border-zinc-200/80 bg-zinc-100 relative">
-              <img id="modalCoverImg" src="" alt="" class="w-full h-full object-cover" />
-              <div id="modalCoverFallback" class="hidden w-full h-full p-4 flex flex-col justify-between text-white">
-                <span class="text-[10px] opacity-75 tracking-widest">KARINA LIBRARY</span>
-                <span id="modalFallbackTitle" class="text-sm leading-snug"></span>
-              </div>
-            </div>
-            <div id="modalAltCoverBox" class="hidden mt-3 flex items-center gap-2 bg-zinc-50 p-2 rounded-xl border border-zinc-100">
-              <img id="modalAltCoverImg" src="" alt="原版書封" class="w-10 h-14 object-cover rounded shadow-sm shrink-0" />
-              <span class="text-[11px] text-zinc-500 leading-tight">韓／日原版<br/>封面參考</span>
-            </div>
-          </div>
-
-          <div class="flex-1 space-y-4">
-            <div>
-              <h2 id="modalTitle" class="text-xl sm:text-2xl text-zinc-900 leading-snug"></h2>
-              <p id="modalOriginalTitle" class="text-sm text-zinc-500 mt-1"></p>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-100 text-xs">
-              <div>
-                <span class="text-zinc-400 block mb-0.5">作者</span>
-                <span id="modalAuthor" class="text-zinc-800"></span>
-              </div>
-              <div>
-                <span class="text-zinc-400 block mb-0.5">知珉提及日期</span>
-                <span id="modalDate" class="text-zinc-800"></span>
-              </div>
-              <div class="col-span-2">
-                <span class="text-zinc-400 block mb-0.5">台灣出版</span>
-                <span id="modalPublisher" class="text-zinc-800"></span>
-              </div>
-            </div>
-
-            <div id="modalResources" class="pt-1 flex flex-wrap gap-2"></div>
-          </div>
-        </div>
-
-        <div id="modalKarinaSection" class="bg-zinc-50 rounded-2xl p-5 border border-zinc-200/60 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs tracking-wider text-zinc-500 uppercase">知珉提及紀錄</span>
-            <div id="modalSourceLinks" class="flex flex-wrap gap-2"></div>
-          </div>
-          <div id="modalKarinaMentions" class="space-y-3 text-sm text-zinc-700 leading-relaxed"></div>
-          <div id="modalKarinaPhotos" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1"></div>
-        </div>
-
-        <div id="modalExcerptsSection" class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs tracking-wider text-zinc-400 uppercase">個人讀後節錄</h3>
-            <span id="modalExcerptCount" class="text-[11px] text-zinc-400"></span>
-          </div>
-          <div id="modalExcerptsList" class="space-y-3"></div>
-        </div>
-      </div>
+      <!-- 書側低彩度紙質索引書籤 -->
+      <nav class="bookmark-rail" role="tablist" aria-label="書本章節書籤">
+        <button id="tabBtnOverview" type="button" role="tab" aria-selected="true" class="bookmark-tab" onclick="switchBookTab('overview')">扉頁・館藏</button>
+        <button id="tabBtnKarina" type="button" role="tab" aria-selected="false" class="bookmark-tab" onclick="switchBookTab('karina')">知珉共讀</button>
+        <button id="tabBtnExcerpts" type="button" role="tab" aria-selected="false" class="bookmark-tab" onclick="switchBookTab('excerpts')">讀後節錄</button>
+        <button type="button" class="close-book-btn" onclick="closeBookReader()" aria-label="闔上書本" title="闔上書本 (Esc)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </nav>
     </div>
+    <span id="readerAriaTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">書籍閱讀器</span>
   </div>
 
-  <!-- 管理與編輯彈窗 -->
-  <div id="manageModal" class="fixed inset-0 z-50 hidden bg-zinc-950/45 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeManageModal(event)">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-hidden shadow-2xl flex flex-col modal-animate" onclick="event.stopPropagation()">
-      <div class="px-6 py-4 border-b border-zinc-100 flex items-center justify-between">
-        <h3 class="text-base text-zinc-900">管理書庫與 GitHub 匯出</h3>
-        <button onclick="closeManageModal()" class="w-8 h-8 rounded-full hover:bg-zinc-100 flex items-center justify-center text-zinc-500">✕</button>
+  <!-- 原圖檢視 Lightbox -->
+  <div id="imageLightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="知珉提及原圖預覽" />
+  </div>
+
+  <!-- Notion 自動同步狀態說明視窗 -->
+  <div id="syncModal" class="sync-modal-backdrop" onclick="if(event.target===this)closeSyncModal()">
+    <div class="sync-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;font-family:var(--font-serif);font-size:1.02rem;font-weight:600;">Notion 自動連動狀態</h3>
+        <button type="button" class="page-turn-btn" onclick="closeSyncModal()" aria-label="關閉">關閉</button>
       </div>
-
-      <div class="px-6 pt-3 border-b border-zinc-100 flex gap-6 text-xs">
-        <button id="tabBtnForm" onclick="switchManageTab('form')" class="pb-2.5 border-b-2 border-zinc-900 text-zinc-900">新增 / 編輯書籍</button>
-        <button id="tabBtnExport" onclick="switchManageTab('export')" class="pb-2.5 border-b-2 border-transparent text-zinc-400 hover:text-zinc-700">匯出 HTML 部署至 GitHub</button>
+      <p style="margin:0 0 12px;font-size:0.81rem;color:var(--ink-secondary);line-height:1.75;">
+        本書庫已設定透過 GitHub Actions 定時自動讀取公開 Notion 資料庫（<strong>劉知珉閱讀專區</strong>），自動同步新增的作品、影片連結、雙版本封面與提及截圖，並完整保留所有讀後節錄。
+      </p>
+      <div class="colophon-card" style="margin-bottom:16px;">
+        <dl class="colophon-dl">
+          <dt>最近同步</dt>
+          <dd id="syncModalTime">讀取中…</dd>
+          <dt>目前館藏</dt>
+          <dd id="syncModalCount">0 冊</dd>
+          <dt>自動排程</dt>
+          <dd>每 6 小時自動檢查 Notion 更新（亦可於 GitHub Actions 手動即時觸發）</dd>
+        </dl>
       </div>
-
-      <div class="p-6 overflow-y-auto flex-1">
-        <form id="bookForm" onsubmit="saveBookForm(event)" class="space-y-4 text-xs">
-          <input type="hidden" id="formBookId" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-zinc-500 mb-1">中文書名 *</label>
-              <input id="formTitle" required type="text" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-            </div>
-            <div>
-              <label class="block text-zinc-500 mb-1">原文書名（韓/日）</label>
-              <input id="formOriginalTitle" type="text" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-            </div>
-            <div>
-              <label class="block text-zinc-500 mb-1">作者</label>
-              <input id="formAuthor" type="text" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-            </div>
-            <div>
-              <label class="block text-zinc-500 mb-1">知珉提及日期</label>
-              <input id="formDate" type="text" placeholder="2026年6月13日" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-            </div>
-            <div>
-              <label class="block text-zinc-500 mb-1">標籤（逗號分隔）</label>
-              <input id="formTags" type="text" placeholder="台灣出版, 書籍" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-            </div>
-            <div>
-              <label class="block text-zinc-500 mb-1">無封面時的備用底色</label>
-              <div class="flex items-center gap-2">
-                <input id="formColor" type="color" value="#2D3A4B" class="w-9 h-9 rounded cursor-pointer border-0" />
-                <select id="formTextColor" class="flex-1 px-3 py-2 border border-zinc-200 rounded-xl">
-                  <option value="#FFFFFF">淺色字（白字）</option>
-                  <option value="#18181B">深色字（黑字）</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-zinc-500 mb-1">封面圖片（本地檔名或網址，多張用逗號分隔）</label>
-            <input id="formCover" type="text" placeholder="438B3D59-7A61-40CB-B795-92229E57A268.webp" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-          </div>
-
-          <div>
-            <label class="block text-zinc-500 mb-1">知珉提及圖片（本地檔名，多張用逗號分隔）</label>
-            <input id="formKarinaImgs" type="text" placeholder="IMG_7631.jpg, E6CC316E-71CA-4C05-8C9B-0FC2D44C48D9.jpg" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900" />
-          </div>
-
-          <div>
-            <label class="block text-zinc-500 mb-1">知珉提及來源網址（每行一筆，格式：標題|網址）</label>
-            <textarea id="formSources" rows="2" placeholder="260613-IG|https://www.instagram.com/p/DZg1dp7FIgm/" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-zinc-500 mb-1">個人讀後節錄（每段以 --- 分隔）</label>
-            <textarea id="formExcerpts" rows="4" class="w-full px-3 py-2 border border-zinc-200 rounded-xl outline-none focus:border-zinc-900"></textarea>
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" id="btnDeleteBook" onclick="deleteCurrentBook()" class="hidden px-4 py-2 rounded-full text-red-600 hover:bg-red-50 transition">刪除此書</button>
-            <div class="flex gap-2 ml-auto">
-              <button type="button" onclick="resetForm()" class="px-4 py-2 rounded-full border border-zinc-200 text-zinc-600 hover:bg-zinc-50">清空重填</button>
-              <button type="submit" class="px-5 py-2 rounded-full bg-zinc-900 text-white hover:bg-zinc-800">儲存書籍</button>
-            </div>
-          </div>
-        </form>
-
-        <div id="exportSection" class="hidden space-y-5 text-xs">
-          <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 space-y-2 leading-relaxed text-zinc-600">
-            <p class="text-zinc-900 font-medium">部署至 GitHub Pages 步驟：</p>
-            <ol class="list-decimal list-inside space-y-1">
-              <li>請將下載的 <code class="bg-zinc-200/70 px-1 rounded">index.html</code> 放進你電腦的 <code class="bg-zinc-200/70 px-1 rounded">KARINA Library圖庫瀏覽模式</code> 資料夾中（與所有圖片同一層）。</li>
-              <li>將整個資料夾上傳至你的 GitHub Repository，開啟 Pages 即可公開瀏覽！</li>
-            </ol>
-          </div>
-
-          <button onclick="downloadStandaloneHTML()" class="w-full py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs tracking-wider shadow-sm transition">
-            下載最新完整版 index.html
-          </button>
-        </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <a href="https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079" target="_blank" rel="noopener" class="quiet-btn">開啟 Notion 編輯書單</a>
+        <a href="https://github.com/u11150003-arch/KARINA_Library/actions" target="_blank" rel="noopener" class="quiet-btn">前往 GitHub Actions 立即同步</a>
       </div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_BOOKS = [
-      {
-        id: 'book-50-people',
-        title: '五十人：得到與失去，始終會成為一種平衡',
-        originalTitle: '피프티 피플',
-        author: '鄭世朗 / 개정판',
-        tags: ['台灣出版', '書籍'],
-        date: '2026年6月13日',
-        spineColor: '#EAE6DF',
-        textColor: '#18181B',
-        covers: [
-          '438B3D59-7A61-40CB-B795-92229E57A268.webp',
-          'F93C3364-C9A6-4C82-BA81-49850A731757.jpeg'
-        ],
-        publisher: { name: '春天出版社', url: 'https://www.eslite.com/product/1001117012868896' },
-        resources: [
-          { label: '春天出版社 / 誠品', url: 'https://www.eslite.com/product/1001117012868896' },
-          { label: '桃園圖書館實體書', url: 'https://webpac.typl.gov.tw/bookDetail/2314181' },
-          { label: 'Readmoo 電子書', url: 'https://readmoo.com/book/210157016000101' },
-          { label: '韓國電子書 (Kyobo)', url: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000003088590' }
-        ],
-        sources: [
-          { label: '260613-IG', url: 'https://www.instagram.com/p/DZg1dp7FIgm/' },
-          { label: '260805-IG', url: 'https://www.instagram.com/p/DbpRzlUE7yP/' }
-        ],
-        karinaMentions: [
-          {
-            tag: '260613-IG',
-            url: 'https://www.instagram.com/p/DZg1dp7FIgm/',
-            ko: '봄에서 여름으로, 유리가 뜨거워지고 창에 붙어 있던 꽃 먼지가 다시 비에 씻겨가는 한 계절 동안.',
-            zh: '春夏交替，在玻璃漸漸發燙、沾附於窗上的花粉塵埃被雨水洗去的那段時節裡。'
-          },
-          {
-            tag: '260805-IG',
-            url: 'https://www.instagram.com/p/DbpRzlUE7yP/',
-            ko: '허기가 심한가 심하지 않은가 느껴보려 했지만 몸속 에 허기와 비슷한 것이 너무 많아 헷갈렸다.',
-            zh: '我試著感受自己是否真的餓了，但體內有太多種感覺都與飢餓相似，讓我感到困惑。'
-          }
-        ],
-        karinaImages: [
-          'IMG_7631.jpg',
-          'E6CC316E-71CA-4C05-8C9B-0FC2D44C48D9.jpg'
-        ],
-        excerpts: [
-          {
-            chapter: '李煥毅',
-            text: '煥毅從來沒有如此害怕過，如今他卻感到害怕了，他怕自己是和如此難以理解的人結婚的事實，要是有發明出某種特殊的攝影器材可以拍出尹娜複雜的內心世界，煥毅應該會埋首學習如何操作那台機器，只要能讓他一目瞭然地看穿尹娜內心哪裡受傷、哪裡被摧毀就好……煥毅想著想著，在沙發上睡著了，他睡得很淺，感覺床頭邊隨時會開出邪惡的花朵。\n\n凌晨醒來時，他發現尹娜傳了簡訊給他。煥毅看完簡訊以後準備重新入睡，他下意識地擺動著手指，只為了撫摸尹娜的髮絲。\n\n看來他的手指忘記了尹娜不在身旁的事實，而任意擺動著。最後，他摸到了 X光婚紗照的相框邊角。p64'
-          },
-          {
-            chapter: '文宇南',
-            text: '善美把宇南拉起身，雙腳踩在宇南的腳背上。這已經不是第一次了。宇南覺得善美剛洗完澡還有些濕氣、輕巧、白皙的那雙腳簡直完美無瑕，雖然當初也不是特別因為腳而結婚，但是能夠每天看見對方美麗的部分依然是很愉快的事情。善美踩著宇南的腳背，兩人開始在音樂中漫舞。\n\n兩名早已熟透的中年人士各自回想著兒時踩在父親腳背上共舞的畫面，並試著去想像對方的童年，有點感傷也有點懷念，所以他們一直跳到善美的腳徹底乾爽沒有濕氣為止。\n\n宇南親吻了善美的眼角，由於低頭低得太用力，導致耳朵有點拉扯到的感覺。宇南心想，就算哪天善美的雙眼皮變成了五摺或六摺，應該也會美麗依舊。p84-85'
-          },
-          {
-            chapter: '韓圭翼',
-            text: '今天的豆漿冷麵味道還會和平常一樣嗎？圭翼小心翼翼地嚐了一口，當內心被人用亂刀砍過導致傷痕累累，就連查看狀態都於心不忍時，就必須依賴單純的感覺系統來對自己進行診斷，而現在這碗豆漿冷麵就是圭翼的診斷用藥，他細細咀嚼麵條，然後捧起碗來喝下香醇濃郁的冰涼豆漿。\n\n嗯，是一樣的味道，這樣就表示自己沒事。p307'
-          },
-          {
-            chapter: '尹昌民',
-            text: '昌民獨自叨念著，素銀一把環抱住昌民，像一隻矮小肥潤的可愛小鳥一樣，到處輕吻著他臉頰，幸好寬鬆的洋裝輕易就能脫下，昌民用一隻手就解開了素銀的胸罩，那是他年少輕狂的二十世代苦練多次的成果。\n\n「妳的皮膚好光滑。」\n\n那不是為了對素銀調情而講的甜言蜜語，昌民之所以會和素銀成為戀人，一方面也是因為他想要撫摸素銀的腳背，從涼鞋鞋帶之間微微隆起的白皙腳背實在誘人，所以忍不住開口問了素銀能否借他摸摸看，結果那次像是在鬧著玩的撫摸，成了他們第一次的身體接觸。\n\n素銀其他部位的肌膚更為柔軟，因為實在太軟嫩，所以撫摸時會感覺好像沒有摸到東西一樣，令人更想要繼續不停地觸摸。\n\n兩人把衣服脫在一樓，緩緩走上二樓。昌民明顯感受到頭痛症狀加劇，就連視線也變得模糊，他決定以後再也不喝香檳，覺得自己的體質真的不適合，但緊擁著素銀細緻柔嫩猶如熱浪般的身體，他感到幸福不已，甚至出現耳鳴仍置之不理。兩人的愛撫動作愈演愈烈，就算這輩子再也不能做愛，感覺也死而無憾。p315至316'
-          },
-          {
-            chapter: '李東烈',
-            text: '結束一天的工作準備返家，是最令東烈感到開心的時刻，雖然這輛腳踏車的重量跟東烈的體重有得比，且行駛速度極其緩慢，但是等騎上一段時間開始加速以後就會有風拍打在臉上，每當這種時候東烈都會覺得自己可以忘掉一切，不論是飽受打擊的事件，猶豫不決的煩惱、糟糕到無可救藥的面孔，或者是短暫感受到的痛苦等。p375'
-          }
-        ]
+    /* __NOTION_DATA_START__ */
+    const FALLBACK_LIBRARY_DATA = {
+  "syncedAt": "2026-12-23T02:40:17.934Z",
+  "notionUrl": "https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079",
+  "title": "KARINA Library",
+  "subtitle": "劉知珉閱讀專區｜陸續整理她曾閱覽過的作品",
+  "banner": "assets/covers/library-banner-91e632ad.webp",
+  "books": [
+    {
+      "id": "book-50-people",
+      "title": "五十人：得到與失去，始終會成為一種平衡",
+      "originalTitle": "피프티 피플",
+      "author": "鄭世朗 ／ 개정판",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2026年6月13日",
+      "spineColor": "#EAE5DC",
+      "textColor": "#252422",
+      "covers": [
+        "assets/covers/book-50-people-cover-1-2a2a0e93.webp",
+        "assets/covers/book-50-people-cover-2-9ea402e8.webp"
+      ],
+      "publisher": {
+        "name": "春天出版社",
+        "url": "https://www.eslite.com/product/1001117012868896"
       },
-      {
-        id: 'book-grandma-hawaii',
-        title: '奶奶的夏威夷祭祀',
-        originalTitle: '시선으로부터',
-        author: '鄭世朗 / 개정판',
-        tags: ['台灣出版', '書籍'],
-        date: '2025年12月28日',
-        spineColor: '#B589D6',
-        textColor: '#FFFFFF',
-        covers: [
-          'image.png',
-          'https://www.openbook.org.tw/sites/default/files/u656/fan_yi_shu_nai_nai_de_xia_wei_yi_ji_si_.png'
-        ],
-        publisher: { name: '時報文化出版企業股份有限公司', url: 'https://www.readingtimes.com.tw/product/' },
-        resources: [
-          { label: '時報文化', url: 'https://www.readingtimes.com.tw/product/' },
-          { label: '誠品線上', url: 'https://www.eslite.com/product/1001110932682312873008' },
-          { label: '桃園圖書館實體書', url: 'https://webpac.typl.gov.tw/bookDetail/2468754' },
-          { label: '韓國電子書 (Kyobo)', url: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000003114652' }
-        ],
-        sources: [
-          { label: 'YouTube 影片提及 (0:47)', url: 'https://youtu.be/h2kyDRDsTYM?si=7IKWUx-4h-3QCEXh&t=47' }
-        ],
-        karinaMentions: [
-          {
-            tag: 'YouTube 畫面捕捉',
-            url: 'https://youtu.be/h2kyDRDsTYM?si=7IKWUx-4h-3QCEXh&t=47',
-            zh: '於 YouTube 影片片段中手持閱讀《시선으로부터（奶奶的夏威夷祭祀）》。'
-          }
-        ],
-        karinaImages: [
-          'BA177B4A-14AE-4A95-96B9-E96C2EECDFB8.jpeg',
-          'IMG_8748.jpeg'
-        ],
-        excerpts: [
-          {
-            chapter: 'p62',
-            text: '《普賢行願品》的第五大願「隨喜功德」總是令我感嘆不已。簡單來説，就是我們見到別人的善舉以及成就後，要發歡喜心，以歡喜心去隨喜他人。但人真的會有這種不嫉妒他人的心嗎？p62'
-          },
-          {
-            chapter: 'p104',
-            text: '不管怎樣，那時的經驗讓我獲得了可以識別具攻擊性的人的能力。無論他們是否表露出來，我都可以一眼看穿他們隱藏的本性。我可以察覺到開心飲酒的人突然性情大變的瞬間、被踩到腳的人沒有脫口而出的髒話、偽裝成謙虛的復仇之心。雖然每個人都帶有攻擊性，但隱約存在的人與從毛孔中散發火藥味的人存在很大的差距。\n\n自那之後，我下定決心只把那些讓人懷疑是如何生存下來、毫無攻擊性的人留在身邊。在弱肉強食的世界裡，我的第一任丈夫、第二任丈夫、朋友和一起共事的人，都是會被世界淘汰的軟弱之人。正因如此，我很愛他們，我愛他們的溫柔、純真、傷痛和柔弱。\n\n從這點來看，馬緹亞斯・毛厄相當於一劑預防針，雖然我打了兩劑預防針差點死掉。暴力能夠雕刻出人的人格，有時也會徹底毀掉人格。在暴力中倖存的人可以感知暴力的徵兆，有的人能夠利用這種感知能力，但也有人絕望地丟在一旁，所以很難得出一種結論。我可以把經驗過的恥辱轉換成能力，由此可見，我應該不是太過軟弱的人。p104'
-          }
-        ]
+      "resources": [
+        {
+          "label": "春天出版社 / 誠品",
+          "url": "https://www.eslite.com/product/1001117012868896",
+          "category": "resource"
+        },
+        {
+          "label": "桃園圖書館實體書",
+          "url": "https://webpac.typl.gov.tw/bookDetail/2314181",
+          "category": "resource"
+        },
+        {
+          "label": "Readmoo 電子書",
+          "url": "https://readmoo.com/book/210157016000101",
+          "category": "resource"
+        },
+        {
+          "label": "韓國電子書 (Kyobo)",
+          "url": "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000003088590",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "260613-IG",
+          "url": "https://www.instagram.com/p/DZg1dp7FIgm/",
+          "youtube": null
+        },
+        {
+          "label": "260805-IG",
+          "url": "https://www.instagram.com/p/DbpRzlUE7yP/",
+          "youtube": null
+        }
+      ],
+      "karinaMentions": [
+        {
+          "tag": "260613-IG",
+          "url": "https://www.instagram.com/p/DZg1dp7FIgm/",
+          "ko": "봄에서 여름으로, 유리가 뜨거워지고 창에 붙어 있던 꽃 먼지가 다시 비에 씻겨가는 한 계절 동안.",
+          "zh": "春夏交替，在玻璃漸漸發燙、沾附於窗上的花粉塵埃被雨水洗去的那段時節裡。"
+        },
+        {
+          "tag": "260805-IG",
+          "url": "https://www.instagram.com/p/DbpRzlUE7yP/",
+          "ko": "허기가 심한가 심하지 않은가 느껴보려 했지만 몸속 에 허기와 비슷한 것이 너무 많아 헷갈렸다.",
+          "zh": "我試著感受自己是否真的餓了，但體內有太多種感覺都與飢餓相似，讓我感到困惑。"
+        }
+      ],
+      "karinaImages": [
+        "assets/mentions/book-50-people-mention-1-823386a3.webp",
+        "assets/mentions/book-50-people-mention-2-37c93878.webp"
+      ],
+      "excerpts": [
+        {
+          "chapter": "李煥毅",
+          "text": "煥毅從來沒有如此害怕過，如今他卻感到害怕了，他怕自己是和如此難以理解的人結婚的事實，要是有發明出某種特殊的攝影器材可以拍出尹娜複雜的內心世界，煥毅應該會埋首學習如何操作那台機器，只要能讓他一目瞭然地看穿尹娜內心哪裡受傷、哪裡被摧毀就好……煥毅想著想著，在沙發上睡著了，他睡得很淺，感覺床頭邊隨時會開出邪惡的花朵。\n\n凌晨醒來時，他發現尹娜傳了簡訊給他。煥毅看完簡訊以後準備重新入睡，他下意識地擺動著手指，只為了撫摸尹娜的髮絲。\n\n看來他的手指忘記了尹娜不在身旁的事實，而任意擺動著。最後，他摸到了 X光婚紗照的相框邊角。p64"
+        },
+        {
+          "chapter": "文宇南",
+          "text": "善美把宇南拉起身，雙腳踩在宇南的腳背上。這已經不是第一次了。宇南覺得善美剛洗完澡還有些濕氣、輕巧、白皙的那雙腳簡直完美無瑕，雖然當初也不是特別因為腳而結婚，但是能夠每天看見對方美麗的部分依然是很偷快的事情。善美踩著宇南的腳背，兩人開始在音樂中漫舞。\n\n兩名早已熟透的中年人士各自回想著兒時踩在父親腳背上共舞的畫面，並試著去想像對方的童年，有點感傷也有點懷念，所以他們一直跳到善美的腳徹底乾爽沒有濕氣為止。\n\n宇南親吻了善美的眼角，由於低頭低得太用力，導致耳朵有點拉扯到的感覺。宇南心想，就算哪天善美的雙眼皮變成了五摺或六摺，應該也會美麗依舊。p84-85"
+        },
+        {
+          "chapter": "韓圭翼",
+          "text": "今天的豆漿冷麵味道還會和平常一樣嗎？圭翼小心翼翼地嚐了一口，當內心被人用亂刀砍過導致傷痕累累，就連查看狀態都於心不忍時，就必須依賴單純的感覺系統來對自己進行診斷，而現在這碗豆漿冷麵就是圭翼的診斷用藥，他細細咀嚼麵條，然後捧起碗來喝下香醇濃郁的冰涼豆漿。\n\n嗯，是一樣的味道，這樣就表示自己沒事。p307"
+        },
+        {
+          "chapter": "尹昌民",
+          "text": "昌民獨自叨念著，素銀一把環抱住昌民，像一隻矮小肥潤的可愛小鳥一樣，到處輕吻著他臉頰，幸好寬鬆的洋裝輕易就能脫下，昌民用一隻手就解開了素銀的胸罩，那是他年少輕狂的二十世代苦辣多次的成果。\n\n「妳的皮膚好光滑。」\n\n那不是為了對素銀調情而講的甜言蜜語，昌民之所以會和素銀成為戀人，一方面也是因為他想要撫摸素銀的腳背，從涼鞋鞋帶之間微微隆起的白皙腳背實在誘人，所以忍不住開口問了素銀能否借他摸摸看，結果那次像是在鬧著玩的撫摸，成了他們第一次的身體接觸。\n\n素銀其他部位的肌膚更為柔軟，因為實在太軟嫩，所以撫摸時會感覺好像沒有摸到東西一樣，令人更想要繼續不停地觸摸。\n\n兩人把衣服脫在一樓，緩緩走上二樓。昌民明顯感受到頭痛症狀加劇，就連視線也變得模糊，他決定以後再也不喝香檳，覺得自己的體質真的不適合，但緊擁著素銀細緻柔嫩猶如熱浪般的身體，他感到幸福不已，甚至出現耳鳴仍置之不理。兩人的愛撫動作愈演愈烈，就算這輩子再也不能做愛，感覺也死而無憾。p315至316"
+        },
+        {
+          "chapter": "李東烈",
+          "text": "結束一天的工作準備返家，是最令東烈感到開心的時刻，雖然這輛腳踏車的重量跟東烈的體重有得比，且行映速度極其緩慢，但是等騎上一段時間開始加速以後就會有風拍打在臉上，每當這種時候東烈都會覺得自己可以忘掉一切，不論是飽受打擊的事件，猶豫不決的煩惱、糟糕到無可救藥的面孔，或者是短暫感受到的痛苦等。p375"
+        }
+      ],
+      "notionId": "3f88ad95-8c93-809d-b01b-e76190c44634",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/3f88ad958c93809db01be76190c44634",
+      "isoDate": "2026-06-13",
+      "note": ""
+    },
+    {
+      "id": "book-one-is-a-lie",
+      "title": "其中一句是謊言",
+      "originalTitle": "이중 하나는거짓말",
+      "author": "金愛爛 ／ 김애란",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2026年2月9日",
+      "spineColor": "#E5DEC9",
+      "textColor": "#252422",
+      "covers": [
+        "assets/covers/book-one-is-a-lie-cover-1-cc71eab6.webp"
+      ],
+      "publisher": {
+        "name": "新經典圖文傳播有限公司",
+        "url": "https://www.eslite.com/product/10012017642683080532005"
       },
-      {
-        id: 'book-cat-oracle',
-        title: '在樹下傳達神諭的貓',
-        originalTitle: '猫のお告げは樹の下で',
-        author: '青山美智子 / あおやまみちこ',
-        tags: ['台灣出版', '書籍'],
-        date: '2025年11月10日',
-        spineColor: '#4A7C59',
-        textColor: '#FFFFFF',
-        covers: [
-          'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1652595120i/61097115.jpg',
-          'https://m.media-amazon.com/images/I/61j2oLiWBBL._AC_UF1000,1000_QL80_.jpg'
-        ],
-        publisher: { name: '臺灣商務印書館股份有限公司', url: 'https://www.eslite.com/product/1001117012868896' },
-        resources: [
-          { label: '臺灣商務印書館 / 誠品', url: 'https://www.eslite.com/product/1001117012868896' },
-          { label: '桃園圖書館實體書', url: 'https://webpac.typl.gov.tw/bookDetail?id=2422357' },
-          { label: 'HyRead 電子書', url: 'https://tycccgov.ebook.hyread.com.tw/bookDetail.jsp?id=325365' },
-          { label: '日本實體書 (寶島社)', url: 'https://store.tkj.jp/shopdetail/000000011310/' }
-        ],
-        sources: [
-          { label: '251110 Weverse 直播', url: 'https://weverse.io/aespa/live/3-213883190' },
-          { label: 'Threads 韓文節錄翻譯參考', url: 'https://www.threads.com/share/BATZRnvQMV/' }
-        ],
-        karinaMentions: [
-          {
-            tag: '251110 WVS直播分享（*韓文版頁數與中文版不同）',
-            url: 'https://weverse.io/aespa/live/3-213883190',
-            zh: '1. 從知道你在媽媽肚子裡的那一刻起，就十分期待與你見面，一直期盼著，非常興奮。雖然都還沒真正見到你。p84\n2. 能再讓我多承受一下這份可愛的沉重嗎？p84\n3. 人之所以用兩隻腳走路，是因為有想要前往的地方。p87\n4. 沒有只有我能彈的吉他曲目，但我相信有些曲目，唯有因為是我，才能彈出來。p116\n5. 不要忘記。那種對自己感到寒心而懊惱的心情，要好好珍惜。p132\n6. 貓是不會說謊的，不會勉強自己笑，也不會去無謂的察言觀色。p212\n7. 應該只有人類會覺得道路邊緣就是角落吧？苔蘚說不定正把自己當地球中心生活著呢。p239\n8. 目的不是對周圍的人虛榮，而是看向更高處的「理想」之類的。p278\n9. 想要接收到新的好能量，首先要先釋放，因為要騰出可以容納的空間。p288\n10. 一切都始於此刻。p289'
+      "resources": [
+        {
+          "label": "誠品線上",
+          "url": "https://www.eslite.com/product/10012017642683080532005",
+          "category": "resource"
+        },
+        {
+          "label": "桃園圖書館實體書",
+          "url": "https://webpac.typl.gov.tw/bookDetail/2558400",
+          "category": "resource"
+        },
+        {
+          "label": "華藝電子書",
+          "url": "https://www.airitibooks.com/Publication/Details?publicationID=P202602120026",
+          "category": "resource"
+        },
+        {
+          "label": "韓國電子書 (Kyobo)",
+          "url": "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000008661933",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "260209 katarinabluu-log",
+          "url": "https://youtu.be/MUZUWMWviCM",
+          "youtube": {
+            "kind": "video",
+            "videoId": "MUZUWMWviCM",
+            "startSeconds": 0,
+            "embedUrl": "https://www.youtube-nocookie.com/embed/MUZUWMWviCM",
+            "watchUrl": "https://www.youtube.com/watch?v=MUZUWMWviCM"
           }
-        ],
-        karinaImages: [
-          '270BF950-6C98-47C2-9C7A-A13207B37F2B.jpeg',
-          '423AF72D-DDBB-40B6-831A-6495723313E9.jpeg',
-          '1AB30AB0-3004-4CA9-B29C-701B280DF2FD.jpeg'
-        ],
-        excerpts: [
-          {
-            chapter: '[第一片] 朝西',
-            text: '朝大地用力一蹬，衝破迎面而來的風。我的雙腿愈是用力，視野就以愈快的速度往後飛逝。將眼前的建築、行道樹和人群不斷抛在腦後。過去了，過去了，都過去了。\n\n那些猛烈的不甘心與焦躁，跑完後將隨汗水滑落，大部分都變得無所謂。如果想過平穩的人生，這種「怎樣都無所謂」的感覺就很重要。\n\n因為無所謂所以忘得掉。討厭的事對自己而言，多半是怎樣都無所謂的事。\n\n那些無法讓我擁有幸福心情的事沒有記住的價值。p9'
-          },
-          {
-            chapter: '[第二片] 票',
-            text: '電車搖搖晃晃，運送著我們回家。彩希睡著了，頭靠在我肩膀上。\n\n趁現在，再一下就好，再一下就好，讓我承受這愛的重量。\n\n煞車發出宛如暗號的「嘰噫」聲，電車停了下來。彩希睜開眼。\n\n我們手上戴著成對的手環，骰子輕輕搖擺。p85'
-          },
-          {
-            chapter: '[第三片] 點',
-            text: '可是，這就是現在的我所能拿出最好的成果。明明是想激勵即將邁向廣大世界的龍三哥，結果卻只是展現出自己有多軟弱。不中用的我忍不住淚流不停。\n\n龍三哥從面紙盒裡抽出兩張面紙遞給我。\n\n「慎，你一定沒問題的。會說自己還不行的人絕對沒問題。『還不行』跟『已經不行了』完全是兩回事。『還不行』就表示現在才剛要開始。吉他彈久了指頭會變硬，到時候就不會痛了喔，之後就能彈得更好了。」p133'
-          },
-          {
-            chapter: '[第四片] 播種',
-            text: '神啊，如果祢真的存在，請聽我說。\n\n能否讓我剩下的人生不要再發生任何事，靜靜結束就好。\n\n不再為什麼而痛苦，也不再讓誰因我而痛苦。鏡子沒有回答。\n\n這是當然的，鏡子不等於神，這種事我當然知道。p149\n\n「神明很少給單一個人什麼，當然，不能說完全沒有這種事。但是比起這個，我們身邊隨時都有一股人類無法戰勝，也超越人類智慧的壓倒性力量，反而是我們擅自從那裡拿走什麼或拒絕什麼的情形還比較多。我往往從這種狀況中感受到神明的存在。」「好難懂………」\n\n難懂歸難懂，這番話仍在心中迴盪。良小弟咬一口最中餅。\n\n「比方說雨就是雨啊，人類會把下雨說成壞天氣，但天氣本身根本不分吉凶，就只是下雨而已。我雖然不能讓雨下或讓雨停，卻可以用下雨當藉口，邀請木下先生來喝茶。」p183'
-          },
-          {
-            chapter: '[第五片]',
-            text: '可是，已經太遲了。君枝和未央對現在的我來說已經太重要了。連一開始嫌麻煩的分擔家務事，購物時幫忙提袋子，或是和君枝一起去幫下課的學生當導護，我都已經樂在其中，和君枝鬥嘴，或是聽未央說口齒不清的話，也開始讓我感到幸福。\n\n現在的我，是如此恐懼失去這些有她們的日子。\n\n我其實很清楚。我一點都沒有不幸。到了這把年紀，還能獲得這段意想不到的溫柔時光。但也正因如此，我才拒絕接受。因為，只有我單方面幸福太難受了。要是無法讓君枝和未央感受到同樣的幸福，最後我還是不幸。p184\n\n我散播的種子在君枝心中茁壯成長，下次或許輪到其他人從君枝那裡獲得種子了。心意這種東西，或許就像這樣，在無意之間傳播開來。\n\n既然如此，我只要繼續熱愛模型下去就好。\n\n就算不知道種子擅自飄到哪裡，開出了什麼花—p196'
-          },
-          {
-            chapter: '[第六片] 正中間',
-            text: '柔軟強韌的毛，下面是一層薄薄的肉，再下面有骨頭。我感受著這一團溫暖的生命。貓不會說謊。我沒必要硬逼自己笑。也不用顧慮無謂的事。誠實的貓陪在誠實的我身邊，這件事帶給我非常安詳平靜的心情。p216\n\n「會認為道路兩邊是角落的只有人類吧。苔蘚說不定認為自己活在地球的中心。」\n\n自己所在的地方就是正中間。自己真正認為的事情就是正中間。自己心裡的正中間。那就是這個世界的正中間。p246'
-          }
-        ]
+        },
+        {
+          "label": "260401 Bubble 推薦",
+          "url": "",
+          "youtube": null
+        }
+      ],
+      "karinaMentions": [
+        {
+          "tag": "260401 Bubble",
+          "ko": "만우절을 맞이하여 김애란 작가님의 ‘이 중 하나는 거짓말’ 추천드려요",
+          "zh": "為了迎接愚人節 我推薦金愛爛作家的《其中一句是謊言》"
+        }
+      ],
+      "karinaImages": [
+        "assets/mentions/book-one-is-a-lie-mention-1-a20b1605.webp",
+        "assets/mentions/book-one-is-a-lie-mention-2-92339f2e.webp"
+      ],
+      "excerpts": [],
+      "notionId": "40d8ad95-8c93-8065-a9bd-eaa958e0ce33",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/40d8ad958c938065a9bdeaa958e0ce33",
+      "isoDate": "2026-02-09",
+      "note": ""
+    },
+    {
+      "id": "book-po-box-110",
+      "title": "私人信箱一一○號的郵件",
+      "originalTitle": "사서함110호의 우편물",
+      "author": "李到禹 ／ 이도우",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2026年1月21日",
+      "spineColor": "#CBD3DA",
+      "textColor": "#252422",
+      "covers": [
+        "assets/covers/book-po-box-110-cover-1-87e35657.webp",
+        "assets/covers/book-po-box-110-cover-2-8a4b15b7.webp"
+      ],
+      "publisher": {
+        "name": "暖暖書屋",
+        "url": "https://www.sanmin.com.tw/product/index/006961798"
       },
-      {
-        id: 'book-po-box-110',
-        title: '私人信箱一一○號的郵件',
-        originalTitle: '사서함110호의 우편물',
-        author: '李到禹 / 이도우',
-        tags: ['台灣出版', '書籍'],
-        date: '2026年1月21日',
-        spineColor: '#2B3A4A',
-        textColor: '#FFFFFF',
-        covers: [
-          'https://img.pchome.com.tw/cs/items/DJBR0GD900IKJ1I/000001_1744782053.jpg',
-          'https://contents.kyobobook.co.kr/prvw/006/980/08/5800010698008/580370310331698008001.jpg'
-        ],
-        publisher: { name: '暖暖書屋', url: 'https://www.sanmin.com.tw/product/index/006961798' },
-        resources: [
-          { label: '三民網路書店', url: 'https://www.sanmin.com.tw/product/index/006961798' },
-          { label: '桃園圖書館實體書', url: 'https://webpac.typl.gov.tw/bookDetail/2220619' },
-          { label: 'HyRead 電子書', url: 'https://ebook.hyread.com.tw/bookDetail.jsp?id=206693' },
-          { label: '韓國電子書 (Kyobo)', url: 'https://product.kyobobook.co.kr/detail/S000061451738' }
-        ],
-        sources: [
-          { label: 'Esquire Korea 專訪', url: 'https://www.esquirekorea.co.kr/article/1895614' },
-          { label: 'Instagram 相關貼文', url: 'https://www.instagram.com/p/DThhrHRj2r4/' }
-        ],
-        karinaMentions: [
-          {
-            tag: 'Esquire Korea 採訪問答',
-            url: 'https://www.esquirekorea.co.kr/article/1895614',
-            zh: 'Q：在飛機上有讀過什麼有趣的書嗎？\nA：最近有一次飛行時間比較短，只帶了兩本書，其中一本有趣到在飛機上就全部看完，是李到禹作家的《私人信箱一一○號的郵件》，內容講述30多歲的愛情故事，很精彩，那本書滿厚的，閱讀時像在看電視劇般。'
-          }
-        ],
-        karinaImages: [
-          '96E83FD5-3561-4AC8-97ED-CAD45B78BF8A.jpeg'
-        ],
-        excerpts: [
-          {
-            chapter: 'p213-214',
-            text: '涼爽拂面的風，揚起了真率的髮絲。顯高的秋天天空，蔚藍得耀眼。不見絲毫瑕疵，不禁令人錯覺首爾的天空沒有結界。在這裏生活了十二年，始終認為首爾是異鄉的真率，今天第一次感覺置身首爾天空下的自己，有了容身之處，恰似第二個故鄉一樣。很快，她便領悟，那是因為愛情找上了自己。\n\n「我…有話想說。」\n他只是默不作聲地看著真率，\n「我……愛你。」\n\n他靜靜看了看她，淡然地開口：「或許只是轉瞬即逝的風。」\n雖然真率的內心一隅有些灼痛，卻又不氣餒地低聲說道：\n「或許是吧…不過…我想，只有我最清楚自己的心。此刻的我的心…每次面對你的我心…我想，就是愛。」p213-214'
-          },
-          {
-            chapter: 'p215',
-            text: '「可以多給我一點時間嗎？多一點……整理的時間。我….會好好正視自己的心。」「……好。」\n\n不發一語點著頭的真率，也將目光轉向下方的街道。數之不盡的念頭，如洶湧波濤在她心底無聲翻湧。即使不形於色，沿著山脊吹拂而下的風，早已陣陣安撫著內在悄然沸騰的情緒。\n\n對現在的她而言，根本無從預測未來會發生什麼事。真率只是在心裏暗自呢喃，無論結果如何，自己再也不會討厭首爾，不會否定這座城市帶給自己的任何回憶。無論是多麼孤單、辛苦時光，這裏始終是認識那個男子的城市，自己絕不會恨它。某個秋日週末的上午，被豔陽輝映得亮白的山城郭前。p215'
-          },
-          {
-            chapter: 'p224-225',
-            text: '「這裏……好像沒有地方可以躲。明明是這麼寬廣的地方……」如實感受眼前寂靜景象的真率，慢慢環視周圍自言自語。建無聲地笑著：\n「只有妳自己的話，大概沒有地方躲吧？但妳現在可以躲在我背後啊！」乘著他慈藹的聲線，真率內心泛起陣陣漣漪。\n\n兩人牽著手，漫步在夜景之中。冷風刺骨，真率卻絲毫不感寒意，只覺這座被歲月不經意忘卻的夜故宮，恰似為兩人量身打造的天幕....。p224-225'
-          },
-          {
-            chapter: 'p228-230',
-            text: '耳邊傳來他惆悵笑聲，「真正想做的事，這輩子就該完成。」\n霎時，真率伸手輕撫他的頭髮。建轉頭，兩人四目相對，她雙眸微顫：「……我可以吻你嗎？」\n不由自主說出話。出神地注視著她的建，露出思緒複雜眼神，溫柔地笑著：「妳是對我說嗎？不可以。」\n沒能接著說下去的真率，只是靜靜凝望建。他緩緩將身體靠向她：「……那是我要做的事。」\n\n建神色凝重地俯視她：\n「..還記得我之前說過話嗎？我啊，如果有了自己愛的人…….一定不會錯過對方，只會使盡全力握緊她的手，牢牢抱在懷裏。對自己的女人，我一定這麼做。」\n\n「雖然我不知道愛是什麼...如果這不是愛，那是什麼？」p228-230'
-          },
-          {
-            chapter: 'p298-299',
-            text: '「那時……在你家後山，我說過……說過不會等你太久。如果得等那麼久，才能讓你想清楚，如果得觀察那麼久，才能讓你察覺自己的感情，如果每次她難受的時候，你的心也會跟著難受……那就不是我了⋯⋯不是那種非我不可，那種迫切渴求的感情了。你……只是喜歡我，我這個人。」p298-299'
-          },
-          {
-            chapter: 'p328 / p355 / p359-360',
-            text: '「和妳經歷過的事太多了，要割捨……對我來說，太難。」p328\n\n「等一下……讓我抱抱妳。」\n建與真率哭著親吻彼此，悲傷卻柔軟的嘴唇.…即使冬夜的飄雪凜冽，兩人舌尖的淚水卻是無比香醇。p355\n\n我生於世上，脫口而出的無數話語，終將在何處結成果實呢？\n時而消失於虛空，時而紮根於某人的心田，再度結成善果，抑或惡果的，言語之樹。p359-360'
-          },
-          {
-            chapter: 'p382-384 / p405 / p437',
-            text: '「還……沒走啊？」\n建緩緩地點頭。\n「走不了。」\n欲言又止的兩人，相互對望。\n「妳...怎麼出來了？」\n「……想留住你。」p382\n\n我的愛，悄悄踮著腳尖，走進我的庭園，未曾得到批准。p405\n\n但願妳所愛安然無恙，即我所愛亦安然無恙。\n願世上的所有愛情，安然無恙。p437'
-          }
-        ]
+      "resources": [
+        {
+          "label": "三民網路書店",
+          "url": "https://www.sanmin.com.tw/product/index/006961798",
+          "category": "resource"
+        },
+        {
+          "label": "桃園圖書館實體書",
+          "url": "https://webpac.typl.gov.tw/bookDetail/2220619",
+          "category": "resource"
+        },
+        {
+          "label": "HyRead 電子書",
+          "url": "https://ebook.hyread.com.tw/bookDetail.jsp?id=206693",
+          "category": "resource"
+        },
+        {
+          "label": "韓國電子書 (Kyobo)",
+          "url": "https://product.kyobobook.co.kr/detail/S000061451738",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "260121 ESQUIRE KOREA : KARINA",
+          "url": "https://www.esquirekorea.co.kr/article/1895614",
+          "youtube": null
+        },
+        {
+          "label": "Instagram 相關貼文",
+          "subtitle": "",
+          "url": "https://www.instagram.com/p/DThhrHRj2r4/",
+          "youtube": null
+        }
+      ],
+      "karinaMentions": [
+        {
+          "tag": "Esquire Korea 採訪問答",
+          "url": "https://www.esquirekorea.co.kr/article/1895614",
+          "zh": "Q：在飛機上有讀過什麼有趣的書嗎？\nA：最近有一次飛行時間比較短，只帶了兩本書，其中一本有趣到在飛機上就全部看完，是李到禹作家的《私人信箱一一○號的郵件》，內容講述30多歲的愛情故事，很精彩，那本書滿厚的，閱讀時像在看電視劇般。"
+        }
+      ],
+      "karinaImages": [
+        "assets/mentions/book-po-box-110-mention-1-f1723376.webp"
+      ],
+      "excerpts": [
+        {
+          "chapter": "p.213-214",
+          "text": "涼爽拂面的風，揚起了真率的髮絲。顯高的秋天天空，蔚藍得耀眼。不見絲毫瑕疵，不禁令人錯覺首爾的天空沒有結界。在這裏生活了十二年，始終認為首爾是異鄉的真率，今天第一次感覺置身首爾天空下的自己，有了容身之處，恰似第二個故鄉一樣。很快，她便領悟，那是因為愛情找上了自己。\n\n偶爾.…出乎意料的話語，總能戰勝人的意志，浮出水面。真率懷抱內心氾濫的遺憾，注視著建。感受她的目光的建，不以為意地轉頭看著真率。建疑惑地挑眉，真率情不自禁地凝望著他，開口說道：\n\n「我…有話想說。」\n\n他只是默不作聲地看著真率，\n\n「我……愛你。」\n\n唉，即使是這種不可置信的瞬間，為什麼山上的空氣依然如此清爽？為什麼風依然如此沁涼？為什麼秋天的氣息依然使人心曠种怡？儘管心臟撲通、撲通地跳，雙手緊緊交扣，真率卻不感畏懼地站在原地。是啊，那是她的真心話。真心話鼓吹著自己告白，真心話影響著自己的生活。無論聽到什麼答案，她都不會後悔。不定，他早就知道了…我的心。\n\n他靜靜看了看她，淡然地開口：「或許只是轉瞬即逝的風。」\n\n雖然真率的內心一隅有些灼痛，卻又不氣餒地低聲說道：\n\n「或許是吧…不過…我想，只有我最清楚自己的心。此刻的我的心…每次面對你的我心…我想，就是愛。」。p213-214"
+        },
+        {
+          "chapter": "p.215",
+          "text": "「可以多給我一點時間嗎？多一點……整理的時間。我….會好好正視自己的心。」「……好。」\n\n不發一語點著頭的真率，也將目光轉向下方的街道。數之不盡的念頭，如洶湧波濤在她心底無聲翻湧。即使不形於色，沿著山脊吹拂而下的風，早已陣陣安撫著內在悄然沸騰的情緒。\n\n對現在的她而言，根本無從預測未來會發生什麼事。真率只是在心裏暗自呢喃，無論結果如何，自己再也不會討厭首爾，不會否定這座城市帶給自己的任何回憶。無論是多麼孤單、辛苦時光，這裏始終是認識那個男子的城市，自己絕不會恨它。某個秋日週末的上午，被豔陽輝映得亮白的山城郭前。p215"
+        },
+        {
+          "chapter": "p.224-225",
+          "text": "「這裏……好像沒有地方可以躲。明明是這麼寬廣的地方……」如實感受眼前寂靜景象的真率，慢慢環視周圍自言自語。建無聲地笑著：\n\n「只有妳自己的話，大概沒有地方躲吧？但妳現在可以躲在我背後啊！」乘著他慈藹的聲線，真率內心泛起陣陣漣漪。建轉頭看了看四周，拉著她走向位在北邊的宮殿。那裏是景春殿，後方以常青樹築起的圍籬，形成一座小樹林。\n\n建笑著敞開雙臂，開心不已的真率奔向建，一把抱住他。恍若一場鷹法，自己竟然可以如此不拘束地緊抱他。輕靠真率額頭上方的建，燦爛地笑著：「居然能這樣擁抱……啊，真好。」\n\n她也跟著笑了。相對故宮的漆黑，圍牆之外的夜空，可見佇立於市區的高樓大廈，點亮一道天際線。不知是月光，抑或是懸於樹上的緊急照明燈，宮殿處處閃著恍惚的亮光。\n\n兩人牽著手，漫步在夜景之中。冷風刺骨，真率卻絲毫不感寒意，只覺這座被歲月不經意忘卻的夜故宮，恰似為兩人量身打造的天幕....。p224-225"
+        },
+        {
+          "chapter": "p.228",
+          "text": "耳邊傳來他惆悵笑聲，「真正想做的事，這輩子就該完成。」\n\n霎時，真率伸手輕撫他的頭髮。建轗頭，兩人四目相對，她雙眸微顫：「……我可以吻你嗎？」\n\n不由自主說出話。出神地注視著她的建，露出思緒複雜眼神，溫柔地笑著：「妳是對我說嗎？不可以。」\n\n沒能接著說下去的真率，只是靜靜凝望建。他緩緩將身體業向她：「……那是我要做的事。」\n\n看著他雙唇漸近，真率默默閉上雙眼。夜色之中，建溫熱的嘴唇輕輕掠過她的嘴唇。不知為何，心好痛…….一個絲毫不感怦然的吻，一個恰似剎那謊言般，餘溫囀瞬即逝吻。悲傷，如漣漪般漫溢內心，真率很想哭。\n\n建額頭靠向真率瑟縮昀額頭。假如可以知道他的心意，假如可以知道剛剛的吻，是否僅是善意、溫暖的吻，假如可以知道看似體貼，卻蘊含深思的吻，究竟代表什麼意思..然而，真率卻也切實感受他混亂。即使想伸手緊握他，卻怎麼也做不到。如果他不願意走近一步，那麼她勉強拉扯，又有什麼意義呢？p228"
+        },
+        {
+          "chapter": "p.229-230",
+          "text": "不發一語的建靠著她的額頭，自驚自地陷入沉思。經過片刻，借不自禁的情緒，引領著他親吩眼前不敢大聲呼吸的她的頭頂、額頭.….由上至下的暖和氣息，重新找上了她的雙唇。不過，這次並沒有就此離開。一個甚至能感受嘴唇內側的溫潤觸感，緩慢卻溫柔的吻。終於，真率紅唇微張，他環抱她的雙頰，長驅直入她的口中。她心臟瘋也似跳動，扶著樓梯的手也無意識地開始用力。一股溫熱的觸感，從輕托自己下巴的建的手湧現。\n\n這是愛嗎？\n\n真率的心悄悄問著。第二次的吻，是你的愛嗎？如果不是.….難道只是如結界般存在的夜故宮，釀造而成的剎那嗎？\n\n建緩緩停下親吻，抬起頭。置身連月光也無從感知的漆黑之中，真率噙著疑惑的目光，仰望著他。既清楚現在不是詢問他心意時機，卻又驅逐不了漫溢心底的可悲疑問。建神色凝重地俯視她：\n\n「..還記得我之前說過話嗎？我啊，如果有了自己愛的人…….一定不會錯過對方，只會使盡全力握緊她的手，牢牢抱在懷裏。對自己的女人，我一定會這麼做。」\n\n真率似懂非懂地點點頭，「我不是個心存非分之想的傢伙.…今天，我觸摸了妳一整天，在仁寺洞茶館搭妳的肩，在這裹擁抱妳..我的手，總是不由自主朝妳而去。」\n\n建低聲嘆了一口氣，稍微拉開與真率的距離後，用手指撥撥自己的頭髮。\n\n「雖然我不知道愛是什麼...如果這不是愛，那是什麼？」p229-230"
+        },
+        {
+          "chapter": "p.298-299",
+          "text": "建的眼神閃爍，而真率的眼眸早已浸滿清澈的淚水。喉頭哽塞的她，輕聲說道：「因為說了愛，所以要遵守承諾，所以不能動搖⋯⋯這些，不過都是在強迫自己。發自真心的舉動，你又能怎麼辦？」\n\n他的身軀瞬間凍結，靜靜注視著真率。\n\n「那時……在你家後山，我說過……說過不會等你太久。如果得等那麼久，才能讓你想清楚，如果得觀察那麼久，才能讓你察覺自己的感情，如果每次她難受的時候，你的心也會跟著難受……那就不是我了⋯⋯不是那種非我不可，那種迫切渴求的感情了。你……只是喜歡我，我這個人。」p298-299"
+        },
+        {
+          "chapter": "p.328",
+          "text": "「所以說，因為我們沒上過床，妳就從來不覺得我有吸引力嗎？妳和我在一起的時候，內心就不會覺得怦然嗎？妳，就不曾在心裹和我上過床嗎？ 那就是已經上過床了！」\n\n她早在無意識間雙耳通紅，只因他說的全是事實。儘管聲線顫抖，真率仍拼命假裝坦然地回答：「..…你說了很可惡的話，請不要混為一談。」\n\n「不要把什麼混為一談？我想像了好幾次，和孔真率做愛會是什麼感覺？我好奇得都快發瘋了！怎麼樣？如果不是我思前顧後，不是我克制自己不要成為一個混帳，我們早就上床了。可是，如果我們上過床，難道妳就不會逃跑嗎？」\n\n兩人的視線交纏，被他的眼神逮中的真率，甚至沒辦法呼吸，而建卻只是靜靜伸手，輕撫她髮絲。\n\n「和妳經壓過的事太多了，要割捨……對我來說，太難。」\n\n真率感覺心臟快要爆炸了...他低頭，不動聲色地將嘴唇往下移動，輕輕碰觸她的雙唇。拼命想忘記的建的觸感，就在與他的肌膚接觸的瞬間，再次復活。意識到鮮血沿著血管迅速流動的真率，好不容易才把頭轉向另一側。p328"
+        },
+        {
+          "chapter": "p.355",
+          "text": "「等一下……讓我抱抱妳。」\n\n他好像哭了，真率可以感覺他雙肩的細微顫動。淚水凝成乳白色的她，舉起雙臂，用力抱緊建，並伸手輕撥去跌落在他頭髮上的雪花。\n\n「不要哭了……」\n\n然而，她卻也止不住眼淚。建濕透的臉頰碰觸著她臉頰，忽然間，建熱燙的嘴唇渴求似地尋覓她約雙唇。強大的力量灌注擁抱真率的雙臂，被緊擁在懷中的她，軀體瀕臨粉碎。建與真率哭著親吻彼此，悲傷卻柔軟的嘴唇.…即使冬夜的飄雪凜冽，兩人舌尖的淚水卻是無比香醇。p355"
+        },
+        {
+          "chapter": "p.359-360",
+          "text": "我生於世上，脫口而出的無數話語，終將在何處結成果實呢 ？\n\n有時，甚至想一一細數。\n\n一想到，哪怕只是無心脫口的種子，或許也在某處落地生根，內心便莫名產生恐懼。\n\n時而消失於虛空，時而紮根於某人的心田，再度結成善果，抑或惡果的，言語之樹。p359-360"
+        },
+        {
+          "chapter": "p.382",
+          "text": "懸鈴木佇立於一片漆黑之中，建把車停在小鎮路口，站在路邊抽菸。不知是否因為心緒有些紊亂，低頭若有所思他，呼出一口口菸煙。在無人的夜晚街道，發現他的剎那，真率驟然停下腳步。他轉頭看她，心臟彷似快要爆炸的真率，一往前走一步，建立刻丟下菸。\n\n「還……沒走啊？」\n\n建緩緩地點頭。\n\n「走不了。」\n\n欲言又止的兩人，相互對望。\n\n「妳...怎麼出來了？」\n\n「……想留住你。」p382"
+        },
+        {
+          "chapter": "p.383-384",
+          "text": "「這間房子好像剛好蓋在風口，經常發出聲響，我每天都得開著深夜電台入睡。」\n\n建的手肘撐著床鋪，俯視側身躺向另一邊的她，笑著說：\n\n「要我哄那些風睡覺嗎？」\n\n真率拉起棉被，蓋住鼻尖，呵呵笑著：\n\n「你哄一次看看。」\n\n他在棉被裏的赤裸身軀，再度從上壓住她。\n\n「我們瘋狂接吻的話，風自然會入眠，我從剛剛就沒聽到風聲了。」\n\n真率心臟又開始撲通、撲通..…是不是完全無法對這個男人免疫？\n\n「你這種說話方式……很可惡。」\n\n「反正我一直都很可惡。」\n\n建伸手捧著真率約臉，輕輕撥去貼在她額上的濕髮。再次溫柔地親吻，親吻她因為不停歇的吻而顯停有些腫脹的雙唇；真率的手指則悄悄鑽進他的頭髮深處。嘴唇交纏的聲響，繚繞床鋪四周。在他之下的真率低聲細語：\n\n「嗯…...還是聽得到風聲嘛！」\n\n笑意填滿建嘴角，他低下頭，把臉埋在真率的胸口。隨後，彷似呼吸著她的氣味，漸漸往下滑動。他細微的呻吟，在真率的肚臍周圍，由上至下響起共鳴。他們並不打算再做一次愛……不久前，兩人的軀體初次交纏；此刻，只想享受那股舒服與慵懶的餘韻。他們撫摸並輕吻彼此，彷彿是在重新確認合而為一的感覺。p383-384"
+        },
+        {
+          "chapter": "p.405",
+          "text": "我的愛，悄悄踮著腳尖，走進我的庭園，未曾得到批准。p405"
+        },
+        {
+          "chapter": "p.437",
+          "text": "但願妳所愛安然無恙，即我所愛亦安然無恙。\n\n願世上的所有愛情，安然無恙。p437"
+        }
+      ],
+      "notionId": "4048ad95-8c93-8052-9716-e2293756395f",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/4048ad958c9380529716e2293756395f",
+      "isoDate": "2026-01-21",
+      "note": ""
+    },
+    {
+      "id": "book-harmless-to-me",
+      "title": "對我無害之人",
+      "originalTitle": "내게 무해한 사람",
+      "author": "崔恩榮 ／ 최은영",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2026年1月3日",
+      "spineColor": "#CED7DC",
+      "textColor": "#252422",
+      "covers": [
+        "assets/covers/book-harmless-to-me-cover-1-e92ac29a.webp",
+        "assets/covers/book-harmless-to-me-cover-2-4e84b77a.webp"
+      ],
+      "publisher": {
+        "name": "臺灣商務印書館股份有限公司",
+        "url": "https://cptw.com.tw/book/08040237"
       },
-      {
-        id: 'book-one-is-a-lie',
-        title: '其中一句是謊言',
-        originalTitle: '이중 하나는 거짓말',
-        author: '金愛爛 / 김애란',
-        tags: ['台灣出版', '書籍'],
-        date: '2026年2月9日',
-        spineColor: '#E6B84C',
-        textColor: '#18181B',
-        covers: [
-          'image 1.png'
-        ],
-        publisher: { name: '新經典圖文傳播有限公司', url: 'https://www.eslite.com/product/10012017642683080532005' },
-        resources: [
-          { label: '誠品線上', url: 'https://www.eslite.com/product/10012017642683080532005' },
-          { label: '桃園圖書館實體書', url: 'https://webpac.typl.gov.tw/bookDetail/2558400' },
-          { label: '華藝電子書', url: 'https://www.airitibooks.com/Publication/Details?publicationID=P202602120026' },
-          { label: '韓國電子書 (Kyobo)', url: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000008661933' }
-        ],
-        sources: [
-          { label: 'YouTube 影片提及', url: 'https://youtu.be/MUZUWMWviCM?si=R8kyKs-iGcqRR9Hb' },
-          { label: '260401 Bubble 推薦', url: '' }
-        ],
-        karinaMentions: [
-          {
-            tag: '260401 Bubble',
-            ko: '만우절을 맞이하여 김애란 작가님의 ‘이 중 하나는 거짓말’ 추천드려요',
-            zh: '為了迎接愚人節 我推薦金愛爛作家的《其中一句是謊言》'
+      "resources": [
+        {
+          "label": "臺灣商務印書館股份有限公司",
+          "url": "https://cptw.com.tw/book/08040237",
+          "category": "resource"
+        },
+        {
+          "label": "誠品線上",
+          "url": "https://www.eslite.com/product/1001117012788483",
+          "category": "resource"
+        },
+        {
+          "label": "桃園圖書館實體書",
+          "url": "https://webpac.typl.gov.tw/bookDetail/2220619",
+          "category": "resource"
+        },
+        {
+          "label": "韓國電子書 (Kyobo)",
+          "url": "https://product.kyobobook.co.kr/detail/S000000780120",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "260103《장도바리바리》Season 3 EP.8",
+          "url": "https://youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0",
+          "youtube": {
+            "kind": "playlist",
+            "playlistId": "PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0",
+            "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0",
+            "watchUrl": "https://www.youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0"
           }
-        ],
-        karinaImages: [
-          '7AFBCEAB-E482-40D6-980D-DA0788F9CECC.jpeg',
-          '0A83BFC2-AB47-4D1A-AC29-EC7EEA0E3B70.jpeg'
-        ],
-        excerpts: []
+        }
+      ],
+      "karinaMentions": [
+        {
+          "tag": "YouTube 提及",
+          "url": "https://youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0&si=gdQ91yhPCli0bXqM",
+          "zh": "於 YouTube 推薦清單中提及崔恩榮短篇小說集《對我無害之人》。"
+        }
+      ],
+      "karinaImages": [
+        "assets/mentions/book-harmless-to-me-mention-1-dbfc7472.webp"
+      ],
+      "excerpts": [
+        {
+          "chapter": "那個夏天",
+          "text": "她們親吻了很長時間，沉醉於彼此舌頭和嘴唇的味道、偶爾碰觸到對方牙齒的感覺，從小巧鼻子裡散發出的甜蜜氣息，幾乎讓她們忘記時間是如何流逝的。自己身體、關於「我」的意識，你與我之間的區分都在那一瞬間失去了意義。此時彼此身體的感覺反而更接近花瓣和波浪，伊景認為她們只是呼氣吐息本身的存在而已，在呼吸之間無限上升的同時，也深深地往下墜落。p11\n\n伊景無法想像自己怎麼會喜歡上秀怡之外的人，秀怡是她有生以來初次愛上的人，她也從來未曾在其他人身上感受過類似的情感，所以她無法理解自己對恩智產生的感情為何。既然愛著秀怡，她不懂自己怎麼會同時強烈地受到恩智吸引。在混亂失序的心情下，她經常哭泣。p35\n\n「沒有妳的地方就沒有幸福。」在說出這句話之前，伊景曾經真心相信沒有秀怡的地方就沒有幸福可言。但是一旦化為言語之後，卻發現這只是一句虛有其表且華而不實的話。p46\n\n「人生在世本來就會遇到各種事情....大家都是這樣過日子的....所以妳也不要過於擔心。」\n\n沒有憤怒、沒有悲傷，秀怡用讀不出任何感情平淡語氣說道。是什麽讓秀怡變成了萬念俱灰的人，伊景在事過境遷後才開始思考這個問題。什麼叫不要過於擔心，這是被抛棄的人會說出口的話嗎？\n\n「不是因為妳的關係，妳……」\n\n「我本來就明白天底下沒有這麼好的事情，這麼好的事情怎麼可能發生在我身上...我也沒有盼望過能跟妳走到永遠，我沒有那麼好的命….…如今我也不必再擔心妳會因為傷心難過而痛不欲生了，即使這樣..不是的，一切都會過去的，世事皆是如此。」p54"
+        },
+        {
+          "chapter": "逝去的夜晚",
+          "text": "允熙認為小時候的時間密度和其他時間都不一樣。即使同樣是十年，十歲之前的時間，與十歲之後的任何一個十年，在感覺上是完全不同的。小時候住在一起，彼此相愛過的人，之後無論有多長時間未能見面，終究還是緊緊聯繫在一起。即便他們在現實上是毫無關係的人，也適用這個道理。\n\n無聊而漫長的日子一天天延續著，無論唱了多少首歌、盪了多少次鞦韆，或是陷入無邊無 的幻想之中；無論演了多少部自導自演，自編自唱的戲碼，或是盡全力奔向最遠的那一方，始終無法填補那巨大的空白，只因為是我們一起度過了那段毫無意義的時光。p100\n\n「如果祈禱有用的話，那麼就不是我們所生活的現實世界了。只要迫切地懇求就會實現？那麼那些含冤而死的人，難道沒有迫切地向上天祈求過一條生路嗎？」p103"
+        },
+        {
+          "chapter": "用沙子蓋的家",
+          "text": "其實我一直認為孤獨是一件無可奈何的事，因為人們若是開始習慣依附他人，總有一天會讓自己傷心失望，甚至變得孤僻。與其變成一個卑微且心理扭曲的人，還不如選擇成為一個灑脫而孤單的人好一點。p116\n\n「所有的一切都已經改變了。」沙子說道。「我很喜歡這句話，所有的事物都會隨著時間流逝而改變，這個世界上沒有什麼是永恆。不過遇到你們之後，我開始討厭這個說法了。為什麼一定要改變呢？為什麼時間非流逝不可？我真希望一切不要改變，就像空霧的照片一樣，能夠將某個瞬間永遠凝結在那一刻。」p138\n\n空霧望著沙子入睡的容顏。彷彿忘記我還坐在他對面，就那樣看著她的臉好一會兒。空霧看著沙子的眼神，就好像是一名飢餓已久的人。他並沒有仔細端詳，也不是草草看一眼，更說不上是多情且溫暖的眼神，反而比較像是在看一個今後無法再相見的人，為了把她的容貌刻在心上才露出這樣的目光。那樣的視線，我無法出聲打擾。p153\n\n那時我突然很想擁抱空霧，就算沙子在我們身邊，我仍然會有同樣的衝動。抱著他的時候，我想把這段時間折起來收藏，就像把書的一角折起來似的，為了將來哪一天再次打開它，為了要好好記住。p169\n\n其實我很想反駁他們，只是最終仍以沉默收場。因為對於沒有其他選擇的人來說，將自己人生的矛盾一一道出，其實是件很殘忍的事；而對於一個沒有經歷過那段矛盾的人來說，提出批判只是再簡單不過的事。p172\n\n我想要忘記過去的事情，全部抹去，不想要有任何留戀，若是被囚禁在我體內的那個孩子覺得冷了，我就愈想裝作視而不見，希望她乾脆冷死算了；若是她肚子饿了，我寧可讓她就那樣餓死，心裡頭這樣冀望著，外表卻假裝自己是一個沉靜安穩的人。我怎麼會這樣呢？那個孩子就是我自己啊。p191\n\n這是妳的人生，也是妳的選擇，可是奇怪的是，我卻有一種被抛棄約感覺。所以某天晚上我才會對妳大發脾氣，對於妳毫無留戀的冷靜感到生氣。那天晚上我無法入眠，躺在床上想了一整夜。我竟然對妳感到怨恨，連我自己都不敢相信。那天晚上，我發現自己這輩子都在心裡指責他人，而指責的分量有多重，就代表我對那個人的依賴有多深。\n\n就連逼得我喘不過氣的男朋友，也是我依賴的對象之一。因為我無法以自己力量站起來，所以才總是想要依靠別人。而我所依靠所牆卻總是崩潰倒塌，直到後來我才明白，牆並沒有垮下來，害我跌倒的是自己心中那些過不去的關卡。可是我卻無法抖掉一身塵埃，靠自己的力量再次站起來。p192\n\n在沒有重力和摩擦力的條件之下，滾動的球將永遠往前滾動，不會停止。\n\n我經常會想起妳說過的話，想像那顆慢慢地、繼續滾動下去 球，思考著那種恆久性。\n\n奇怪的是，閉上眼睛想像這個畫面時，總會被一種寂寞給籠罩。不知怎麼地，那顆球滾動不停的樣子看起來好孤單。幸好我們生活在一個有重力和摩擦力的世界，才可以走走停停，停停走走地走下去。雖然這並不是永遠的，但是能夠這樣活著，似乎是更好的選擇。\n\n人類這種生物還真是神奇。明明有著可以撫摸彼此的手和親吻對方的嘴唇，卻用這雙手來毆打對方，用那張嘴說出傷透人心的話。我不想成為把「人類可以戰勝一切」這句話掛在嘴邊的那種大人。p192-193\n\n我總是認為人們只會帶給我失望，但比起這個更讓我感到痛苦的是，讓我所愛的人感到失望的其實就是我自己；讓那些準備好要來愛我的人轉身離開的，其實是我的冷漠無情。p194\n\n雖然我心知肚明，人們在給予彼此傷害的同時仍然可以相愛，人們是因為自己的不完整所以才需要尋找另一個人。這些我都知道，但是我的身體卻總是不由自主地做出相同反應。\n\n我用無情和冷漠的防禦姿態去愛沙子，幸運的是，這樣的我仍然得到她的愛。我經常覺得世界上再也沒有比愛情更加不公平的感情了，無論兩個人再怎麼相愛，也一定會存在著愛得比較多一方和愛得比較少的一方。這不是因為誰比較悲慘，也不是因為誰更為卑劣，只是愛情的本質就是如此。p195"
+        },
+        {
+          "chapter": "告白",
+          "text": "當珍熙趴在書桌上睡覺時，當她穿越運動場時，當她無意識地轉著原子筆時—美周認為自己是懂她的。妳只是不想要帶給任何人傷害，但那是不可能的啊。每當與珍熙在一起的時候，美周韵心就會慢慢湧現一種安心的感覺。原來妳對我是無害的人。那時是美周這輩子最幸福的一段時光。美周的幸福來自於她對珍照的一無所知，她壓根不知道珍熙受過什麼樣的痛苦，隨著她產生的錯覺愈大，感受到的幸福也就愈多。p207-208\n\n隨著衝擊淡去，悲傷襲捲而來。美周堅信珍熙已經拋棄了自己。妳竟然會用這樣的方式來傷害我，用這麼無情的方式丟下我、離我而去。什麼話也沒有留給我，就連一句遺言也沒有，只留給我一片永遠無法填補的空白，唯一留給我的是懲罰，懲罰我代替妳寫下遺書。連讓我開口挽留妳、抓住妳的機會都不給我。p212"
+        },
+        {
+          "chapter": "援手",
+          "text": "慧仁經常會想，她從女子身上學到了一件事，就是原來從別人身上得到幸福是一件如此危險的事，因為真正的幸福是不可能以這種方式輕易獲得的。p239\n\n從暗處可以清楚地看到明亮的地方，但是為什麼從明亮的地方卻看不清楚黑暗的一方呢？那還不如乾脆讓這裡變成一片漆黑，那麼只要一點微弱的燈光，我們就可以看到彼此了。p248"
+        },
+        {
+          "chapter": "在阿奇地",
+          "text": "從窗外看到了落日之際的田野，溫暖的陽光灑落在田野、山坡和屋頂，就好像是天上原有的光芒傾瀉到這個世界似的。我想起有人曾經對我說，美麗的事物可以撫慰人心。我從太多事物中看見了美好，是否我也因此從中獲得了慰藉呢？當時的我無法確認自己是否有得到安慰的資格。p271"
+        },
+        {
+          "chapter": "解說，最終忍住眼淚之人的倫理",
+          "text": "愛情是可以在對方面前暴露自己最脆弱最可恥的一面，卻不會感到有任何的羞恥；沉默地陪在彼此的身邊；代替對方哭泣；以及放慢自己的速度配合對方的腳步。p337\n\n「對我無害之人」是〈告白〉中美周對不想要帶給任何人傷害的朋友珍熙產生安心感時出現的話語，同時也是回首往事時對自己的耳語。這句話語中承載著對另一方堅定的信任，也有著在夢中漫遊似的慵懶甜蜜感。但是，小說中的這種甜蜜感是建立在對珍熙所承受痛苦一無所知之上，因為無知而得以實現。自己所感受到的安逸和幸福風景，總是在徹底地將對方的孤獨和痛苦密封起來的時候才會實現。p339"
+        }
+      ],
+      "notionId": "4088ad95-8c93-8073-a041-c1f706b2bf44",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/4088ad958c938073a041c1f706b2bf44",
+      "isoDate": "2026-01-03",
+      "note": ""
+    },
+    {
+      "id": "book-grandma-hawaii",
+      "title": "奶奶的夏威夷祭祀",
+      "originalTitle": "시선으로부터",
+      "author": "鄭世朗 ／ 개정판",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2025年12月28日",
+      "spineColor": "#D8D2DC",
+      "textColor": "#252422",
+      "covers": [
+        "assets/covers/book-grandma-hawaii-cover-1-ddd78b3c.webp",
+        "assets/covers/book-grandma-hawaii-cover-2-bdb41227.webp"
+      ],
+      "publisher": {
+        "name": "時報文化出版企業股份有限公司",
+        "url": "https://www.readingtimes.com.tw/product/"
       },
-      {
-        id: 'book-harmless-to-me',
-        title: '對我無害之人',
-        originalTitle: '내게 무해한 사람',
-        author: '崔恩榮 / 최은영',
-        tags: ['台灣出版', '書籍'],
-        date: '2026年1月3日',
-        spineColor: '#5B7B9A',
-        textColor: '#FFFFFF',
-        covers: [
-          'https://d1i8d984en2aby.cloudfront.net/products/cptw/3258/conversions/20190820100117_p2-product_preview.webp',
-          'https://mblogthumb-phinf.pstatic.net/MjAyMTA0MDhfMjQx/MDAxNjE3ODg1MDE2MDI4.jngsu_MP70h4smy0wgpQk7Fj1pFusIl3le8biVuRFIg.OPgJHhZ5Y3EUSZYrLlDRrsFrU1I2zJlyG5h7DLW44-0g.JPEG.terryjung21c/%EB%82%B4%EA%B2%8C_%EB%AC%B4%ED%95%B4%ED%95%9C_%EC%82%AC%EB%9E%8C.jpg?type=w800'
-        ],
-        publisher: { name: '臺灣商務印書館股份有限公司', url: 'https://cptw.com.tw/book/08040237' },
-        resources: [
-          { label: '臺灣商務印書館', url: 'https://cptw.com.tw/book/08040237' },
-          { label: '誠品線上', url: 'https://www.eslite.com/product/1001117012788483' },
-          { label: '桃園圖書館實體書', url: 'https://webpac.typl.gov.tw/bookDetail/2220619' },
-          { label: '韓國電子書 (Kyobo)', url: 'https://product.kyobobook.co.kr/detail/S000000780120' }
-        ],
-        sources: [
-          { label: 'YouTube 播放清單 / 影片提及', url: 'https://youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0&si=Ylm-jHksJ79kxp8d' }
-        ],
-        karinaMentions: [
-          {
-            tag: 'YouTube 提及',
-            url: 'https://youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0&si=gdQ91yhPCli0bXqM',
-            zh: '於 YouTube 推薦清單中提及崔恩榮短篇小說集《對我無害之人》。'
+      "resources": [
+        {
+          "label": "時報文化出版企業股份有限公司",
+          "url": "https://www.readingtimes.com.tw/product/",
+          "category": "resource"
+        },
+        {
+          "label": "誠品線上",
+          "url": "https://www.eslite.com/product/1001110932682312873008",
+          "category": "resource"
+        },
+        {
+          "label": "桃園圖書館實體書",
+          "url": "https://webpac.typl.gov.tw/bookDetail/2468754",
+          "category": "resource"
+        },
+        {
+          "label": "韓國電子書 (Kyobo)",
+          "url": "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000003114652",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "251228《장도바리바리》Season 3 EP.7",
+          "url": "https://youtu.be/h2kyDRDsTYM?t=47",
+          "youtube": {
+            "kind": "video",
+            "videoId": "h2kyDRDsTYM",
+            "startSeconds": 47,
+            "embedUrl": "https://www.youtube-nocookie.com/embed/h2kyDRDsTYM?start=47",
+            "watchUrl": "https://www.youtube.com/watch?v=h2kyDRDsTYM&t=47s"
           }
-        ],
-        karinaImages: [
-          'image.jpeg'
-        ],
-        excerpts: [
-          {
-            chapter: '那個夏天',
-            text: '她們親吻了很長時間，沉醉於彼此舌頭和嘴唇的味道、偶爾碰觸到對方牙齒的感覺，從小巧鼻子裡散發出的甜蜜氣息，幾乎讓她們忘記時間是如何流逝的。自己身體、關於「我」的意識，你與我之間的區分都在那一瞬間失去了意義。此時彼此身體的感覺反而更接近花瓣和波浪，伊景認為她們只是呼氣吐息本身的存在而已，在呼吸之間無限上升的同時，也深深地往下墜落。p11\n\n「沒有妳的地方就沒有幸福。」在說出這句話之前，伊景曾經真心相信沒有秀怡的地方就沒有幸福可言。但是一旦化為言語之後，卻發現這只是一句虛有其表且華而不實的話。p46\n\n「我本來就明白天底下沒有這麼好的事情，這麼好的事情怎麼可能發生在我身上...我也沒有盼望過能跟妳走到永遠，我沒有那麼好的命….…如今我也不必再擔心妳會因為傷心難過而痛不欲生了，即使這樣..不是的，一切都會過去的，世事皆是如此。」p54'
-          },
-          {
-            chapter: '逝去的夜晚',
-            text: '允熙認為小時候的時間密度和其他時間都不一樣。即使同樣是十年，十歲之前的時間，與十歲之後的任何一個十年，在感覺上是完全不同的。小時候住在一起，彼此相愛過的人，之後無論有多長時間未能見面，終究還是緊緊聯繫在一起。即便他們在現實上是毫無關係的人，也適用這個道理。p100\n\n「如果祈禱有用的話，那麼就不是我們所生活的現實世界了。只要迫切地懇求就會實現？那麼那些含冤而死的人，難道沒有迫切地向上天祈求過一條生路嗎？」p103'
-          },
-          {
-            chapter: '用沙子蓋的家',
-            text: '其實我一直認為孤獨是一件無可奈何的事，因為人們若是開始習慣依附他人，總有一天會讓自己傷心失望，甚至變得孤僻。與其變成一個卑微且心理扭曲的人，還不如選擇成為一個灑脫而孤單的人好一點。p116\n\n「所有的一切都已經改變了。」沙子說道。「我很喜歡這句話，所有的事物都會隨著時間流逝而改變，這個世界上沒有什麼是永恆。不過遇到你們之後，我開始討厭這個說法了。為什麼一定要改變呢？為什麼時間非流逝不可？我真希望一切不要改變，就像空霧的照片一樣，能夠將某個瞬間永遠凝結在那一刻。」p138\n\n那時我突然很想擁抱空霧，就算沙子在我們身邊，我仍然會有同樣的衝動。抱著他的時候，我想把這段時間折起來收藏，就像把書的一角折起來似的，為了將來哪一天再次打開它，為了要好好記住。p169\n\n其實我很想反駁他們，只是最終仍以沉默收場。因為對於沒有其他選擇的人來說，將自己人生的矛盾一一道出，其實是件很殘忍的事；而對於一個沒有經歷過那段矛盾的人來說，提出批判只是再簡單不過的事。p172\n\n幸好我們生活在一個有重力和摩擦力的世界，才可以走走停停，停停走走地走下去。雖然這並不是永遠的，但是能夠這樣活著，似乎是更好的選擇。\n人類這種生物還真是神奇。明明有著可以撫摸彼此的手和親吻對方的嘴唇，卻用這雙手來毆打對方，用那張嘴說出傷透人心的話。p192-193\n\n我總是認為人們只會帶給我失望，但比起這個更讓我感到痛苦的是，讓我所愛的人感到失望的其實就是我自己；讓那些準備好要來愛我的人轉身離開的，其實是我的冷漠無情。p194\n\n無論兩個人再怎麼相愛，也一定會存在著愛得比較多一方和愛得比較少的一方。這不是因為誰比較悲慘，也不是因為誰更為卑劣，只是愛情的本質就是如此。p195'
-          },
-          {
-            chapter: '告白 / 援手 / 在阿奇地',
-            text: '每當與珍熙在一起的時候，美周的心就會慢慢湧現一種安心的感覺。原來妳對我是無害的人。那時是美周這輩子最幸福的一段時光。美周的幸福來自於她對珍熙的一無所知，她壓根不知道珍熙受過什麼樣的痛苦，隨著她產生的錯覺愈大，感受到的幸福也就愈多。p207-208\n\n從暗處可以清楚地看到明亮的地方，但是為什麼從明亮的地方卻看不清楚黑暗的一方呢？那還不如乾脆讓這裡變成一片漆黑，那麼只要一點微弱的燈光，我們就可以看到彼此了。p248\n\n我想起有人曾經對我說，美麗的事物可以撫慰人心。我從太多事物中看見了美好，是否我也因此從中獲得了慰藉呢？當時的我無法確認自己是否有得到安慰的資格。p271'
-          },
-          {
-            chapter: '解說，最終忍住眼淚之人的倫理',
-            text: '愛情是可以在對方面前暴露自己最脆弱最可恥的一面，卻不會感到有任何的羞恥；沉默地陪在彼此的身邊；代替對方哭泣；以及放慢自己的速度配合對方的腳步。p337\n\n「對我無害之人」是〈告白〉中美周對不想要帶給任何人傷害的朋友珍熙產生安心感時出現的話語，同時也是回首往事時對自己的耳語。這句話語中承載著對另一方堅定的信任，也有著在夢中漫遊似的慵懶甜蜜感。但是，小說中的這種甜蜜感是建立在對珍熙所承受痛苦一無所知之上，因為無知而得以實現。自己所感受到的安逸和幸福風景，總是在徹底地將對方的孤獨和痛苦密封起來的時候才會實現。p339'
-          }
-        ]
-      }
-    ];
+        }
+      ],
+      "karinaMentions": [
+        {
+          "tag": "YouTube 畫面捕捉",
+          "url": "https://youtu.be/h2kyDRDsTYM?si=7IKWUx-4h-3QCEXh&t=47",
+          "zh": "於 YouTube 影片片段中手持閱讀《시선으로부터（奶奶的夏威夷祭祀）》。"
+        }
+      ],
+      "karinaImages": [
+        "assets/mentions/book-grandma-hawaii-mention-1-f61cf383.webp",
+        "assets/mentions/book-grandma-hawaii-mention-2-f6d16333.webp"
+      ],
+      "excerpts": [
+        {
+          "chapter": "p.62",
+          "text": "《普賢行願品》的第五大願「隨喜功德」總是令我感嘆不已。簡單來説，就是我們見到別人的善舉以及成就後，要發歡喜心，以歡喜心去隨喜他人。但人真的會有這種不嫉妒他人的心嗎？p62"
+        },
+        {
+          "chapter": "p.102",
+          "text": "「大家大受打擊，覺得不可能，一定是哪裡出了問題，然後有人又嘗試了手沖的方法，結果味道完全不一樣，好喝得都要流淚了。最後發現，是那臺咖啡機的問題。早知道就該用手沖，白白浪費了咖啡豆。買咖啡豆的同事一臉驚慌失措，他的表情真是好笑。」\n\n「那臺機器很了不起啊。」\n\n「爲什麼這麼說？」\n\n「不同的咖啡豆都能做出相同的味道，可見它的恆定性有多了不起。」p102"
+        },
+        {
+          "chapter": "p.104",
+          "text": "不管怎樣，那時的經驗讓我獲得了可以識別具攻擊性的人的能力。無論他們是否表露出來，我都可以一眼看穿他們隱藏的本性。我可以察覺到開心飲酒的人突然性情大變的瞬間、被踩到腳的人沒有脫口而出的髒話、偽裝成謙虛的復仇之心。雖然每個人都帶有攻擊性，但隱約存在的人與從毛孔中散發火藥味的人存在很大的差距。\n\n自那之後，我下定決心只把那些讓人懷疑是如何生存下來、毫無攻擊性的人留在身邊。在弱肉強食的世界裡，我的第一任丈夫、第二任丈夫、朋友和一起共事的人，都是會被世界淘汰的軟弱之人。正因如此，我很愛他們，我愛他們的溫柔、純真、傷痛和柔弱。\n\n從這點來看，馬緹亞斯，毛厄相當於一劑預防針，雖然我打了兩劑預防針差點死掉。暴力能夠雕刻出人的人格，有時也會徹底毀掉人格。在暴力中倖存的人可以感知暴力的徵兆，有的人能夠利用這種感知能力，但也有人絕望地丟在一旁，所以很難得出一種結論。我可以把經驗過的恥辱轉換成能力，由此可見，我應該不是太過軟弱的人。p104"
+        },
+        {
+          "chapter": "p.164-165",
+          "text": "明恩在沒有預料到會收到禮物的地方收到了禮物。在這個地圖上未標記出明確位置的地方，竟然從偶遇的植物學家手中接過了花與花的名字。明恩有些不知所措，她心想如果是母親，一定會做出優雅的回應。明恩接過禮物，小心地放進包裡。\n\n「謝謝。我想，我找到了來夏威夷島尋找的東西。」\n\n夏威夷神話中提到，如果移動大島的火山石或把石頭帶離大島，會惹怒山女神佩蕾，還會被她詛咒。與其說明恩相信這些，不如說她更尊重當地文化。原本還在苦惱祭祀當天要拿出什麼，沒想到偶遇的人幫明恩解決了問題。這不是火山石，也不是這裡原有的東西，而是不知來自何處的種子在地表開出的花朵。如果是這樣，應該可以避免被詛咒吧。\n\n明恩心想要送什麼回禮呢？她翻了一下背包，找到一個不知何時丢在裡面的小香包，上面還留有淡淡的檀香。遞出香包時，明恩還有些擔心美國人會不會覺得亞洲人怎麼還在用這種老舊的東西，但看到植物學家開心的表情，明恩打消了這個想法。就這樣，發掘年代久遠的土地釣人與觀察新生地表的人，交換了小禮物。p164-165"
+        }
+      ],
+      "notionId": "40d8ad95-8c93-8088-a55a-e8629049a6a3",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/40d8ad958c938088a55ae8629049a6a3",
+      "isoDate": "2025-12-28",
+      "note": ""
+    },
+    {
+      "id": "book-cat-oracle",
+      "title": "在樹下傳達神諭的貓",
+      "originalTitle": "猫のお告げは樹の下",
+      "author": "青山美智子 ／ あおやまみちこ",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2025年11月10日",
+      "spineColor": "#CFD8CE",
+      "textColor": "#252422",
+      "covers": [
+        "assets/covers/book-cat-oracle-cover-1-fc473dff.webp",
+        "assets/covers/book-cat-oracle-cover-2-35a413b2.webp"
+      ],
+      "publisher": {
+        "name": "春天出版國際文化股份有限公司",
+        "url": ""
+      },
+      "resources": [
+        {
+          "label": "春天出版國際文化股份有限公司",
+          "url": "https://www.books.com.tw/products/0010924956",
+          "category": "resource"
+        },
+        {
+          "label": "桃園圖書館實體書",
+          "url": "https://webpac.typl.gov.tw/bookDetail?id=2422357",
+          "category": "resource"
+        },
+        {
+          "label": "HyRead 電子書",
+          "url": "https://tycccgov.ebook.hyread.com.tw/bookDetail.jsp?id=325365",
+          "category": "resource"
+        },
+        {
+          "label": "日本實體書 (寶島社)",
+          "url": "https://store.tkj.jp/shopdetail/000000011310/",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "251110 Weverse 直播",
+          "url": "https://weverse.io/aespa/live/3-213883190",
+          "youtube": null
+        },
+        {
+          "label": "Threads 韓文節錄翻譯參考",
+          "url": "https://www.threads.com/share/BATZRnvQMV/",
+          "youtube": null
+        }
+      ],
+      "karinaMentions": [
+        {
+          "tag": "251110 WVS直播分享（*韓文版頁數與中文版不同）",
+          "url": "https://weverse.io/aespa/live/3-213883190",
+          "zh": "1. 從知道你在媽媽肚子裡的那一刻起，就十分期待與你見面，一直期盼著，非常興奮。雖然都還沒真正見到你。p84\n2. 能再讓我多承受一下這份可愛的沉重嗎？p84\n3. 人之所以用兩隻腳走路，是因為有想要前往的地方。p87\n4. 沒有只有我能彈的吉他曲目，但我相信有些曲目，唯有因為是我，才能彈出來。p116\n5. 不要忘記。那種對自己感到寒心而懊惱的心情，要好好珍惜。p132\n6. 貓是不會說謊的，不會勉強自己笑，也不會去無謂的察言觀色。p212\n7. 應該只有人類會覺得道路邊緣就是角落吧？苔蘚說不定正把自己當地球中心生活著呢。p239\n8. 目的不是對周圍的人虛榮，而是看向更高處的「理想」之類的。p278\n9. 想要接收到新的好能量，首先要先釋放，因為要騰出可以容納的空間。p288\n10. 一切都始於此刻。p289"
+        }
+      ],
+      "karinaImages": [
+        "assets/mentions/book-cat-oracle-mention-1-3bd92875.webp",
+        "assets/mentions/book-cat-oracle-mention-2-e007b5ee.webp",
+        "assets/mentions/book-cat-oracle-mention-3-077c0a41.webp"
+      ],
+      "excerpts": [
+        {
+          "chapter": "[第一片] 朝西",
+          "text": "朝大地用力一蹬，衝破迎面而來的風。我的雙腿愈是用力，視野就以愈快的速度往後飛逝。將眼前的建築、行道樹和人群不斷抛在腦後。過去了，過去了，都過去了。\n\n那些猛烈的不甘心與焦躁，跑完後將隨汗水滑落，大部分都變得無所謂。如果想過平穩的人生，這種「怎樣都無所謂」的感覺就很重要。\n\n因為無所謂所以忘得掉。討厭的事對自己而言，多半是怎樣都無所謂的事。\n\n那些無法讓我擁有幸福心情的事沒有記住的價值。p9"
+        },
+        {
+          "chapter": "[第二片] 票",
+          "text": "電車搖搖晃晃，運送著我們回家。彩希睡著了，頭靠在我肩膀上。\n\n趁現在，再一下就好，再一下就好，讓我承受這愛的重量。\n\n煞車發出宛如暗號的「嘰噫」聲，電車停了下來。彩希睜開眼。\n\n我們手上戴著成對的手環，骰子輕輕搖擺。p85"
+        },
+        {
+          "chapter": "[第三片] 點",
+          "text": "可是，這就是現在的我所能拿出最好的成果。明明是想激勵即將邁向廣大世界的龍三哥，結果卻只是展現出自己有多軟弱。不中用的我忍不住淚流不停。\n\n龍三哥從面紙盒裡抽出兩張面紙遞給我。\n\n「慎，你一定沒問題的。會說自己還不行的人絕對沒問題。『還不行』跟「已經不行了』完全是兩回事。『還不行』就表示現在才剛要開始。吉他彈久了指頭會變硬，到時候就不會痛了喔，之後就能彈得更好了。」p133"
+        },
+        {
+          "chapter": "[第四片] 播種",
+          "text": "神啊，如果祢真的存在，請聽我說。\n\n能否讓我剩下的人生不要再發生任何事，靜靜結束就好。\n\n不再為什麼而痛苦，也不再讓誰因我而痛苦。鏡子沒有回答。\n\n這是當然的，鏡子不等於神，這種事我當然知道。p149\n\n「神明很少給單一個人什麼，當然，不能說完全沒有這種事。但是比起個，我們身邊隨時都有一股人類無法戰勝，也超越人類智慧的壓倒性力量，反而是我們擅自從那裡拿走什麼或拒絕什麼的情形還比較多。我往往從這種狀況中威受到神明的存在。」「好難懂….…」\n\n難懂歸難懂，這番話仍在心中迴盪。良小弟咬一口最中餅。\n\n「比方說雨就是雨啊，人類會把下雨說成壞天氣，但天氣本身根本不分吉凶，就只是下雨而已。我雖然不能讓雨下或讓雨停，卻可以用下雨當藉口，邀請木下先生來喝茶。」p183"
+        },
+        {
+          "chapter": "[第五片]",
+          "text": "可是，已經太遲了。君枝和未央對現在的我來說已經太重要了。連一開始嫌麻煩的分擔家務事，購物時幫忙提袋子，或是和君枝一起去幫下課的學生當導護，我都已經樂在其中，和君枝鬥嘴，或是聽未央說口齒不清的話，也開始讓我感到幸福。\n\n現在的我，是如此恐懼失去這些有她們的日子。\n\n我其實很清楚。我一點都沒有不幸。到了這把年紀，還能獲得這段意想不到的溫柔時光。但也正因如此，我才拒絕接受。因為，只有我單方面幸福太難受了。要是無法讓君枝和未央感受到同樣的幸福，最後我還是不幸。p184\n\n我散播的種子在君枝心中茁壯成長，下次或許輪到其他人從君枝那裡獲得種子了。心意這種東西，或許就像這樣，在無意之間傳播開來。\n\n既然如此，我只要繼續熱愛模型下去就好。\n\n就算不知道種子擅自飄到哪裡，開出了什麼花—p196"
+        },
+        {
+          "chapter": "[第六片] 正中間",
+          "text": "柔軟強韌的毛，下面是一層薄薄的肉，再下面有骨頭。我感受著這一團溫暖的生命。貓不會說謊。我沒必要硬逼自己笑。也不用顧慮無謂的事。誠實的貓陪在誠實的我身邊，這件事帶給我非常安詳平靜的心情。p216\n\n「會認為道路兩邊是角落的只有人類吧。苔蘚說不定認為自己活在地球的中心。」\n\n自己所在的地方就是正中間。自己真正認為的事情就是正中間。自己心裡的正中間。那就是這個世界的正中間。p246"
+        }
+      ],
+      "notionId": "4048ad95-8c93-8024-8f4c-ca5a6d5747e0",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/4048ad958c9380248f4cca5a6d5747e0",
+      "isoDate": "2025-11-10",
+      "note": "*韓文版頁數與中文版不同"
+    }
+  ]
+};
+    /* __NOTION_DATA_END__ */
 
-    const STORAGE_KEY = 'karina_library_books_v3';
-    let books = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+    let libraryMeta = {
+      syncedAt: FALLBACK_LIBRARY_DATA.syncedAt || '',
+      notionUrl: FALLBACK_LIBRARY_DATA.notionUrl || 'https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079',
+      subtitle: FALLBACK_LIBRARY_DATA.subtitle || '劉知珉閱讀專區｜陸續整理她曾閱覽過的作品',
+    };
+    let books = Array.isArray(FALLBACK_LIBRARY_DATA.books) ? FALLBACK_LIBRARY_DATA.books : [];
+
     let currentView = 'shelf';
     let selectedTag = '全部';
     let searchQuery = '';
 
-    function saveBooksToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+    // 每本書在書架上目前顯示哪一版封面 (0: 台版/預設, 1: 韓日原版)
+    const activeCoverIndexByBook = {};
+
+    // 攤開書本閱讀器狀態
+    let activeBookId = null;
+    let activeTab = 'overview'; // 'overview' | 'karina' | 'excerpts'
+    let excerptSpreadIndex = 0; // 桌面雙頁每次推進 2 章；手機單頁每次推進 1 章
+    let mobileSubPage = 0;      // 手機版在 overview / karina 切換左頁(0)與右頁(1)
+    const activeEmbedVideos = new Set();
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function resetDefaultData() {
-      if (confirm('確定要還原為預設書單嗎？')) {
-        books = JSON.parse(JSON.stringify(DEFAULT_BOOKS));
-        saveBooksToStorage();
-        renderAll();
+    function formatDomainLabel(url = '') {
+      try {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        if (host.includes('typl.gov.tw')) return '桃園市立圖書館';
+        if (host.includes('hyread.com.tw')) return 'HyRead 電子書';
+        if (host.includes('readmoo.com')) return 'Readmoo 讀墨';
+        if (host.includes('airitibooks.com')) return '華藝電子書';
+        if (host.includes('eslite.com')) return '誠品線上';
+        if (host.includes('books.com.tw')) return '博客來';
+        if (host.includes('sanmin.com.tw')) return '三民網路書店';
+        if (host.includes('kyobobook.co.kr')) return '韓國教保文庫';
+        if (host.includes('tkj.jp')) return '日本寶島社';
+        if (host.includes('cptw.com.tw')) return '臺灣商務印書館';
+        if (host.includes('readingtimes.com.tw')) return '時報悅讀網';
+        if (host.includes('instagram.com')) return 'Instagram';
+        if (host.includes('weverse.io')) return 'Weverse Live';
+        if (host.includes('esquirekorea.co.kr')) return 'Esquire Korea';
+        if (host.includes('threads.com') || host.includes('threads.net')) return 'Threads';
+        if (host.includes('youtu')) return 'YouTube';
+        return host;
+      } catch {
+        return '';
       }
     }
 
+    function isMobileReaderLayout() {
+      return window.innerWidth <= 860;
+    }
+
+    async function loadLatestBooksJson() {
+      try {
+        const res = await fetch('./data/books.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.books) && data.books.length > 0) {
+          books = data.books;
+          libraryMeta = {
+            syncedAt: data.syncedAt || libraryMeta.syncedAt,
+            notionUrl: data.notionUrl || libraryMeta.notionUrl,
+            subtitle: data.subtitle || libraryMeta.subtitle,
+          };
+          applyLibraryMeta();
+          renderAll();
+        }
+      } catch {
+        // 本地直接雙擊開啟 file:// 時自動使用內嵌 FALLBACK_LIBRARY_DATA
+      }
+    }
+
+    function applyLibraryMeta() {
+      const subEl = document.getElementById('librarySubtitle');
+      if (subEl && libraryMeta.subtitle) {
+        subEl.textContent = libraryMeta.subtitle;
+      }
+      const linkEl = document.getElementById('footerNotionLink');
+      if (linkEl && libraryMeta.notionUrl) {
+        linkEl.href = libraryMeta.notionUrl;
+      }
+      if (libraryMeta.syncedAt) {
+        const d = new Date(libraryMeta.syncedAt);
+        if (!Number.isNaN(d.getTime())) {
+          const formatted = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+          document.getElementById('footerSyncLabel').textContent = `Notion 自動同步於 ${formatted}`;
+          document.getElementById('syncModalTime').textContent = d.toLocaleString('zh-TW', { hour12: false });
+        }
+      }
+      document.getElementById('syncModalCount').textContent = `${books.length} 冊`;
+    }
+
     function getFilteredBooks() {
-      return books.filter(b => {
+      const q = searchQuery.trim().toLowerCase();
+      return books.filter((b) => {
         const matchTag = selectedTag === '全部' || (b.tags && b.tags.includes(selectedTag));
-        const q = searchQuery.trim().toLowerCase();
-        if (!q) return matchTag;
-        const inTitle = (b.title || '').toLowerCase().includes(q);
-        const inOrig = (b.originalTitle || '').toLowerCase().includes(q);
-        const inAuthor = (b.author || '').toLowerCase().includes(q);
-        const inExcerpts = (b.excerpts || []).some(e => (e.text || '').toLowerCase().includes(q) || (e.chapter || '').toLowerCase().includes(q));
-        return matchTag && (inTitle || inOrig || inAuthor || inExcerpts);
+        if (!matchTag) return false;
+        if (!q) return true;
+        const haystacks = [
+          b.title,
+          b.originalTitle,
+          b.author,
+          ...(b.karinaMentions || []).flatMap((m) => [m.ko, m.zh, m.tag]),
+          ...(b.excerpts || []).flatMap((e) => [e.chapter, e.text]),
+        ];
+        return haystacks.some((h) => String(h || '').toLowerCase().includes(q));
       });
     }
 
-    function renderTags() {
-      const allTags = new Set(['全部']);
-      books.forEach(b => (b.tags || []).forEach(t => allTags.add(t)));
+    function renderFilterChips() {
+      const orderedTags = ['全部'];
+      books.forEach((b) => {
+        (b.tags || []).forEach((t) => {
+          if (!orderedTags.includes(t)) orderedTags.push(t);
+        });
+      });
+
       const bar = document.getElementById('tagFilterBar');
-      bar.innerHTML = Array.from(allTags).map(tag => {
-        const active = tag === selectedTag;
-        return `
-          <button onclick="selectTag('${tag}')"
-            class="px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap transition ${
-              active
-                ? 'bg-zinc-900 text-white shadow-sm'
-                : 'bg-white text-zinc-600 border border-zinc-200/80 hover:border-zinc-400'
-            }">
-            ${tag}
-          </button>
-        `;
-      }).join('');
+      bar.innerHTML = orderedTags
+        .map((tag) => {
+          const active = tag === selectedTag;
+          const label = tag === '全部' ? '全部藏書' : tag;
+          return `<button type="button" class="filter-chip" aria-pressed="${active}" onclick="selectTag('${escapeHtml(tag)}')">${escapeHtml(label)}</button>`;
+        })
+        .join('');
     }
 
     function selectTag(tag) {
@@ -738,439 +2193,708 @@
       renderAll();
     }
 
-    // 書櫃視圖：正面書封陳列 + 木質層板 + 層板下方小標（書原文名，若有中文一併註記）
+    function renderPhysicalBookHTML(book, { allowShelfToggle = true } = {}) {
+      const covers = book.covers || [];
+      const coverIdx = activeCoverIndexByBook[book.id] || 0;
+      const activeSrc = covers[coverIdx] || covers[0] || '';
+      const hasDualCovers = covers.length > 1;
+      const cleanAuthor = (book.author || '').split(/[／/]/)[0].trim();
+
+      const toggleBadge =
+        allowShelfToggle && hasDualCovers
+          ? `<span role="button" tabindex="0" class="cover-edition-pill"
+               onclick="toggleBookEdition(event, '${escapeHtml(book.id)}')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){toggleBookEdition(event, '${escapeHtml(book.id)}')}"
+               title="切換台版／原版封面">${coverIdx === 0 ? '原版封' : '台版封'}</span>`
+          : '';
+
+      return `
+        <div class="physical-book" role="button" tabindex="0"
+          aria-label="翻開《${escapeHtml(book.title)}》"
+          onclick="openBookReader('${escapeHtml(book.id)}')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookReader('${escapeHtml(book.id)}');}">
+          <div class="book-cover-board" style="background-color: ${escapeHtml(book.spineColor || '#EAE5DC')};">
+            ${
+              activeSrc
+                ? `<img class="book-cover-img" src="${escapeHtml(activeSrc)}" alt="${escapeHtml(book.title)} 書封"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />`
+                : ''
+            }
+            <div class="book-cloth-fallback" style="display: ${activeSrc ? 'none' : 'flex'}; color: ${escapeHtml(book.textColor || '#252422')};">
+              <span style="font-size:0.62rem;letter-spacing:0.12em;opacity:0.7;">KARINA LIBRARY</span>
+              <div class="book-cloth-label">
+                <div style="font-family:var(--font-serif);font-size:0.82rem;font-weight:500;line-height:1.4;color:var(--ink-primary);">${escapeHtml(book.originalTitle || book.title)}</div>
+                <div style="font-size:0.68rem;color:var(--ink-secondary);margin-top:4px;">${escapeHtml(cleanAuthor)}</div>
+              </div>
+            </div>
+          </div>
+          ${toggleBadge}
+        </div>
+      `;
+    }
+
+    function toggleBookEdition(event, bookId) {
+      event.stopPropagation();
+      event.preventDefault();
+      const book = books.find((b) => b.id === bookId);
+      if (!book || !book.covers || book.covers.length < 2) return;
+      const curr = activeCoverIndexByBook[bookId] || 0;
+      activeCoverIndexByBook[bookId] = (curr + 1) % book.covers.length;
+      renderAll();
+      if (activeBookId === bookId && activeTab === 'overview') {
+        renderOpenBookSpread(false);
+      }
+    }
+
+    function setBookEdition(bookId, idx) {
+      activeCoverIndexByBook[bookId] = idx;
+      renderAll();
+      if (activeBookId === bookId) {
+        renderOpenBookSpread(false);
+      }
+    }
+
     function renderShelfView(filtered) {
       const container = document.getElementById('shelfViewContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-20 text-zinc-400 text-sm">找不到符合條件的書籍</div>`;
+        container.innerHTML = `<div style="text-align:center;padding:72px 16px;color:var(--ink-muted);font-size:0.86rem;">書架上目前沒有符合搜尋條件的藏書。</div>`;
         return;
       }
 
-      // 依螢幕寬度決定每層書架擺放幾本正面書封
-      let perShelf = 4;
-      if (window.innerWidth < 640) perShelf = 2;
-      else if (window.innerWidth < 1024) perShelf = 3;
+      let perShelf = 3;
+      if (window.innerWidth < 620) perShelf = 2;
+      else if (window.innerWidth >= 1024 && filtered.length > 6) perShelf = 4;
 
       const shelves = [];
       for (let i = 0; i < filtered.length; i += perShelf) {
         shelves.push(filtered.slice(i, i + perShelf));
       }
 
-      container.innerHTML = shelves.map((shelfBooks, sIdx) => {
-        // 上方陳列：正面書封直立站在層板上
-        const coversRowHTML = shelfBooks.map(book => {
-          const coverSrc = (book.covers && book.covers[0]) || '';
-          const cleanAuthor = (book.author || '').split('/')[0].trim();
+      container.innerHTML = shelves
+        .map((shelfBooks) => {
+          const cols = perShelf;
+          const booksHTML = shelfBooks
+            .map((b) => `<div class="book-slot">${renderPhysicalBookHTML(b)}</div>`)
+            .join('');
 
-          return `
-            <div onclick="openDetailModal('${book.id}')"
-              class="book-front-wrapper flex-1 max-w-[165px] sm:max-w-[180px] flex flex-col items-center">
-              <div class="book-front w-full aspect-[2/3] rounded-t-[6px] rounded-b-[2px] overflow-hidden bg-zinc-100 border border-zinc-200/80">
-                ${coverSrc
-                  ? `<img src="${coverSrc}" alt="${book.title}" class="w-full h-full object-cover"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`
-                  : ''
-                }
-                <div style="background-color: ${book.spineColor || '#334155'}; color: ${book.textColor || '#FFFFFF'}; display: ${coverSrc ? 'none' : 'flex'};"
-                  class="w-full h-full p-4 flex-col justify-between">
-                  <span class="text-[9px] tracking-widest opacity-70">KARINA LIBRARY</span>
-                  <div>
-                    <p class="text-xs sm:text-sm leading-snug">${book.originalTitle || book.title}</p>
-                    <p class="text-[11px] opacity-75 mt-1">${cleanAuthor}</p>
-                  </div>
+          const captionsHTML = shelfBooks
+            .map((b) => {
+              const cleanAuthor = (b.author || '').split(/[／/]/)[0].trim();
+              const shortTitle = (b.title || '').split('：')[0];
+              return `
+                <div class="book-caption" onclick="openBookReader('${escapeHtml(b.id)}')">
+                  <p class="book-caption-orig">${escapeHtml(shortTitle)}</p>
+                  ${b.originalTitle ? `<p class="book-caption-zh">${escapeHtml(b.originalTitle)}</p>` : ''}
+                  <p class="book-caption-meta">${escapeHtml(cleanAuthor)}</p>
                 </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        // 層板下方：對應每本書的小標（書原文名，若有中文一併註記）
-        const captionsRowHTML = shelfBooks.map(book => {
-          const hasOrig = Boolean(book.originalTitle && book.originalTitle.trim());
-          const primaryLabel = hasOrig ? book.originalTitle.trim() : book.title;
-          const secondaryLabel = hasOrig && book.title ? book.title : '';
+              `;
+            })
+            .join('');
 
           return `
-            <div onclick="openDetailModal('${book.id}')"
-              class="flex-1 max-w-[165px] sm:max-w-[180px] text-center cursor-pointer group px-1">
-              <p class="text-xs sm:text-[13px] text-zinc-800 group-hover:text-zinc-950 leading-snug line-clamp-1 transition">
-                ${primaryLabel}
-              </p>
-              ${secondaryLabel
-                ? `<p class="text-[11px] text-zinc-400 group-hover:text-zinc-600 mt-0.5 leading-snug line-clamp-2 transition">${secondaryLabel}</p>`
-                : ''
-              }
-            </div>
+            <section class="shelf-unit" style="--cols: ${cols};">
+              <div class="shelf-books-row">${booksHTML}</div>
+              <div class="hinoki-plank" aria-hidden="true"></div>
+              <div class="shelf-captions-row">${captionsHTML}</div>
+            </section>
           `;
-        }).join('');
-
-        return `
-          <div class="pt-3">
-            <!-- 書封陳列區 -->
-            <div class="flex items-end justify-around sm:justify-center gap-5 sm:gap-10 md:gap-14 px-4 sm:px-10">
-              ${coversRowHTML}
-            </div>
-            <!-- 木質層板 -->
-            <div class="shelf-plank"></div>
-            <!-- 書下面小標：書原文名 + 中文註記 -->
-            <div class="flex items-start justify-around sm:justify-center gap-5 sm:gap-10 md:gap-14 px-4 sm:px-10 pt-3">
-              ${captionsRowHTML}
-            </div>
-          </div>
-        `;
-      }).join('');
+        })
+        .join('');
     }
 
-    function renderGridView(filtered) {
-      const container = document.getElementById('gridViewContainer');
+    function renderCatalogView(filtered) {
+      const container = document.getElementById('catalogViewContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center py-20 text-zinc-400 text-sm">找不到符合條件的書籍</div>`;
+        container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:72px 16px;color:var(--ink-muted);font-size:0.86rem;">目前沒有符合搜尋條件的藏書。</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(book => {
-        const coverSrc = (book.covers && book.covers[0]) || '';
-        const cleanAuthor = (book.author || '').split('/')[0].trim();
-        const hasOrig = Boolean(book.originalTitle && book.originalTitle.trim());
-        const primaryLabel = hasOrig ? book.originalTitle.trim() : book.title;
-        const secondaryLabel = hasOrig && book.title ? book.title : '';
-
-        return `
-          <div onclick="openDetailModal('${book.id}')"
-            class="group bg-white rounded-2xl border border-zinc-200/75 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
-            <div class="aspect-[2/3] bg-zinc-100 relative overflow-hidden">
-              ${coverSrc
-                ? `<img src="${coverSrc}" alt="${book.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`
-                : ''
-              }
-              <div style="background-color: ${book.spineColor || '#334155'}; color: ${book.textColor || '#FFFFFF'}; display: ${coverSrc ? 'none' : 'flex'};"
-                class="w-full h-full p-5 flex-col justify-between">
-                <span class="text-[10px] tracking-widest opacity-70">KARINA LIBRARY</span>
+      container.innerHTML = filtered
+        .map((b) => {
+          const excerptLabel =
+            b.excerpts && b.excerpts.length > 0 ? `讀後節錄 ${b.excerpts.length} 篇` : '知珉提及紀錄';
+          return `
+            <article class="catalog-card" onclick="openBookReader('${escapeHtml(b.id)}')">
+              <div class="catalog-thumb">
+                ${renderPhysicalBookHTML(b, { allowShelfToggle: false })}
+              </div>
+              <div class="catalog-info">
                 <div>
-                  <p class="text-sm leading-snug">${primaryLabel}</p>
-                  <p class="text-xs opacity-75 mt-1">${cleanAuthor}</p>
+                  <h2 class="catalog-title">${escapeHtml(b.title)}</h2>
+                  ${b.originalTitle ? `<p class="catalog-orig">${escapeHtml(b.originalTitle)}</p>` : ''}
+                  <p class="catalog-author">${escapeHtml(b.author || '')}</p>
+                </div>
+                <div class="catalog-footer">
+                  <span>${escapeHtml(b.date || '')}</span>
+                  <span>${escapeHtml(excerptLabel)}</span>
                 </div>
               </div>
-            </div>
-            <div class="p-3.5 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-xs sm:text-sm text-zinc-900 line-clamp-1 leading-snug">${primaryLabel}</h3>
-                ${secondaryLabel ? `<p class="text-[11px] text-zinc-500 line-clamp-2 mt-0.5 leading-snug">${secondaryLabel}</p>` : ''}
-                <p class="text-[10px] text-zinc-400 mt-1">${cleanAuthor}</p>
-              </div>
-              <div class="mt-2.5 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-400">
-                <span>${book.date || ''}</span>
-                <span>${book.excerpts && book.excerpts.length ? book.excerpts.length + ' 則節錄' : '查看詳情'}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function switchView(view) {
+      currentView = view;
+      const shelfBtn = document.getElementById('btnShelfView');
+      const catBtn = document.getElementById('btnCatalogView');
+      const shelfEl = document.getElementById('shelfViewContainer');
+      const catEl = document.getElementById('catalogViewContainer');
+
+      if (view === 'shelf') {
+        shelfBtn.setAttribute('aria-pressed', 'true');
+        catBtn.setAttribute('aria-pressed', 'false');
+        shelfEl.style.display = 'block';
+        catEl.style.display = 'none';
+      } else {
+        shelfBtn.setAttribute('aria-pressed', 'false');
+        catBtn.setAttribute('aria-pressed', 'true');
+        shelfEl.style.display = 'none';
+        catEl.style.display = 'grid';
+      }
     }
 
     function renderAll() {
       const filtered = getFilteredBooks();
       document.getElementById('statCount').textContent = filtered.length;
-      renderTags();
+      renderFilterChips();
       renderShelfView(filtered);
-      renderGridView(filtered);
+      renderCatalogView(filtered);
     }
 
-    function switchView(view) {
-      currentView = view;
-      const btnShelf = document.getElementById('btnShelfView');
-      const btnGrid = document.getElementById('btnGridView');
-      const shelfEl = document.getElementById('shelfViewContainer');
-      const gridEl = document.getElementById('gridViewContainer');
+    /* =====================================================================
+       攤開書本雙頁閱讀器邏輯 (Open-Book Two-Page Spread)
+       ===================================================================== */
+    function openBookReader(bookId) {
+      const book = books.find((b) => b.id === bookId);
+      if (!book) return;
+      activeBookId = bookId;
+      activeTab = 'overview';
+      excerptSpreadIndex = 0;
+      mobileSubPage = 0;
+      activeEmbedVideos.clear();
 
-      if (view === 'shelf') {
-        btnShelf.className = 'px-3.5 py-1.5 rounded-full bg-white text-zinc-900 shadow-sm transition';
-        btnGrid.className = 'px-3.5 py-1.5 rounded-full text-zinc-500 hover:text-zinc-900 transition';
-        shelfEl.classList.remove('hidden');
-        gridEl.classList.add('hidden');
-      } else {
-        btnGrid.className = 'px-3.5 py-1.5 rounded-full bg-white text-zinc-900 shadow-sm transition';
-        btnShelf.className = 'px-3.5 py-1.5 rounded-full text-zinc-500 hover:text-zinc-900 transition';
-        gridEl.classList.remove('hidden');
-        shelfEl.classList.add('hidden');
+      document.getElementById('readerAriaTitle').textContent = book.title;
+      updateBookmarkTabsUI();
+      renderOpenBookSpread(false);
+
+      const modal = document.getElementById('bookReaderModal');
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookReader() {
+      const modal = document.getElementById('bookReaderModal');
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      activeBookId = null;
+      activeEmbedVideos.clear();
+    }
+
+    function handleReaderBackdropClick(event) {
+      if (event.target === event.currentTarget) {
+        closeBookReader();
       }
     }
 
-    function openDetailModal(bookId) {
-      const book = books.find(b => b.id === bookId);
+    function switchBookTab(tab) {
+      if (!activeBookId) return;
+      activeTab = tab;
+      mobileSubPage = 0;
+      excerptSpreadIndex = 0;
+      updateBookmarkTabsUI();
+      renderOpenBookSpread(true);
+    }
+
+    function updateBookmarkTabsUI() {
+      const book = books.find((b) => b.id === activeBookId);
+      const excerptCount = book?.excerpts?.length || 0;
+      const tabOverview = document.getElementById('tabBtnOverview');
+      const tabKarina = document.getElementById('tabBtnKarina');
+      const tabExcerpts = document.getElementById('tabBtnExcerpts');
+
+      tabOverview.setAttribute('aria-selected', String(activeTab === 'overview'));
+      tabKarina.setAttribute('aria-selected', String(activeTab === 'karina'));
+      tabExcerpts.setAttribute('aria-selected', String(activeTab === 'excerpts'));
+      tabExcerpts.textContent = excerptCount > 0 ? `讀後節錄 (${excerptCount})` : '讀後節錄';
+    }
+
+    function triggerLeafAnimation() {
+      const leftBody = document.getElementById('leftLeafBody');
+      const rightBody = document.getElementById('rightLeafBody');
+      [leftBody, rightBody].forEach((el) => {
+        el.classList.remove('leaf-Turned');
+        void el.offsetWidth;
+        el.classList.add('leaf-Turned');
+        el.scrollTop = 0;
+      });
+    }
+
+    function toggleInlineVideo(videoKey) {
+      if (activeEmbedVideos.has(videoKey)) {
+        activeEmbedVideos.delete(videoKey);
+      } else {
+        activeEmbedVideos.add(videoKey);
+      }
+      renderOpenBookSpread(false);
+    }
+
+    function setMobileLeaf(pageIdx) {
+      mobileSubPage = pageIdx;
+      renderOpenBookSpread(true);
+    }
+
+    function goToExcerptIndex(idx) {
+      const book = books.find((b) => b.id === activeBookId);
+      const total = book?.excerpts?.length || 0;
+      if (total === 0) return;
+      const step = isMobileReaderLayout() ? 1 : 2;
+      const clamped = Math.max(0, Math.min(idx, total - 1));
+      excerptSpreadIndex = step === 2 ? Math.floor(clamped / 2) * 2 : clamped;
+      renderOpenBookSpread(true);
+    }
+
+    function stepExcerptSpread(delta) {
+      const book = books.find((b) => b.id === activeBookId);
+      const total = book?.excerpts?.length || 0;
+      if (total === 0) return;
+      const step = isMobileReaderLayout() ? 1 : 2;
+      const next = excerptSpreadIndex + delta * step;
+      if (next < 0 || next >= total) return;
+      excerptSpreadIndex = next;
+      renderOpenBookSpread(true);
+    }
+
+    function syncMobileLeafVisibility(singleLeafOnly = false) {
+      const leftLeaf = document.getElementById('bookLeafLeft');
+      const rightLeaf = document.getElementById('bookLeafRight');
+      if (!isMobileReaderLayout()) {
+        leftLeaf.classList.remove('is-mobile-hidden');
+        rightLeaf.classList.remove('is-mobile-hidden');
+        return;
+      }
+      if (singleLeafOnly || mobileSubPage === 0) {
+        leftLeaf.classList.remove('is-mobile-hidden');
+        rightLeaf.classList.add('is-mobile-hidden');
+      } else {
+        leftLeaf.classList.add('is-mobile-hidden');
+        rightLeaf.classList.remove('is-mobile-hidden');
+      }
+    }
+
+    function renderOpenBookSpread(animateTurn = false) {
+      const book = books.find((b) => b.id === activeBookId);
       if (!book) return;
 
-      document.getElementById('modalTags').innerHTML = (book.tags || []).map(t =>
-        `<span class="px-2.5 py-0.5 rounded-full bg-zinc-200/70 text-zinc-700 text-[11px]">${t}</span>`
-      ).join('');
+      const leftHead = document.getElementById('leftRunningHead');
+      const leftSub = document.getElementById('leftRunningSub');
+      const rightHead = document.getElementById('rightRunningHead');
+      const rightSub = document.getElementById('rightRunningSub');
+      const leftBody = document.getElementById('leftLeafBody');
+      const rightBody = document.getElementById('rightLeafBody');
+      const leftFolio = document.getElementById('leftLeafFolio');
+      const rightFolio = document.getElementById('rightLeafFolio');
 
-      document.getElementById('modalEditBtn').onclick = () => {
-        closeDetailModal();
-        openManageModal(book.id);
-      };
+      const shortTitle = (book.title || '').split('：')[0];
+      const mobile = isMobileReaderLayout();
 
-      document.getElementById('modalTitle').textContent = book.title;
-      document.getElementById('modalOriginalTitle').textContent = book.originalTitle || '';
-      document.getElementById('modalAuthor').textContent = book.author || '-';
-      document.getElementById('modalDate').textContent = book.date || '-';
-      document.getElementById('modalPublisher').textContent = book.publisher ? book.publisher.name : '-';
+      if (activeTab === 'overview') {
+        syncMobileLeafVisibility(false);
+        leftHead.textContent = '扉頁・書影';
+        leftSub.textContent = book.originalTitle || '';
+        rightHead.textContent = '館藏書目卡';
+        rightSub.textContent = book.date || '';
 
-      const imgEl = document.getElementById('modalCoverImg');
-      const fbEl = document.getElementById('modalCoverFallback');
-      fbEl.style.backgroundColor = book.spineColor || '#334155';
-      fbEl.style.color = book.textColor || '#FFFFFF';
-      document.getElementById('modalFallbackTitle').textContent = book.title;
+        const covers = book.covers || [];
+        const coverIdx = activeCoverIndexByBook[book.id] || 0;
+        const editionToggleHTML =
+          covers.length > 1
+            ? `
+              <div class="edition-switcher" role="group" aria-label="切換書封版本">
+                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 0}" onclick="setBookEdition('${escapeHtml(book.id)}', 0)">台灣譯本封面</button>
+                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 1}" onclick="setBookEdition('${escapeHtml(book.id)}', 1)">韓／日原版封面</button>
+              </div>
+            `
+            : '';
 
-      if (book.covers && book.covers[0]) {
-        imgEl.src = book.covers[0];
-        imgEl.classList.remove('hidden');
-        fbEl.classList.add('hidden');
-        imgEl.onerror = () => {
-          imgEl.classList.add('hidden');
-          fbEl.classList.remove('hidden');
-        };
-      } else {
-        imgEl.classList.add('hidden');
-        fbEl.classList.remove('hidden');
-      }
-
-      const altBox = document.getElementById('modalAltCoverBox');
-      const altImg = document.getElementById('modalAltCoverImg');
-      if (book.covers && book.covers[1]) {
-        altImg.src = book.covers[1];
-        altBox.classList.remove('hidden');
-        altImg.onerror = () => altBox.classList.add('hidden');
-      } else {
-        altBox.classList.add('hidden');
-      }
-
-      const resEl = document.getElementById('modalResources');
-      resEl.innerHTML = (book.resources || []).map(r => `
-        <a href="${r.url}" target="_blank" rel="noopener"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 text-zinc-700 text-xs transition">
-          <span>${r.label}</span>
-          <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      `).join('');
-
-      const srcEl = document.getElementById('modalSourceLinks');
-      srcEl.innerHTML = (book.sources || []).map(s => s.url ? `
-        <a href="${s.url}" target="_blank" rel="noopener"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-900 text-white text-[11px] hover:bg-zinc-700 transition">
-          <span>${s.label}</span>
-          <span>↗</span>
-        </a>
-      ` : `<span class="px-2.5 py-1 rounded-full bg-zinc-200 text-zinc-700 text-[11px]">${s.label}</span>`).join('');
-
-      const mentionsEl = document.getElementById('modalKarinaMentions');
-      mentionsEl.innerHTML = (book.karinaMentions || []).map(m => `
-        <div class="bg-white p-3.5 rounded-xl border border-zinc-200/60 space-y-1.5">
-          ${m.tag ? `<div class="text-[11px] text-zinc-400">${m.tag}</div>` : ''}
-          ${m.ko ? `<p class="text-xs text-zinc-500 italic">「${m.ko}」</p>` : ''}
-          ${m.zh ? `<p class="text-xs sm:text-sm text-zinc-800 whitespace-pre-line leading-relaxed">${m.zh}</p>` : ''}
-        </div>
-      `).join('');
-
-      const photosEl = document.getElementById('modalKarinaPhotos');
-      if (book.karinaImages && book.karinaImages.length > 0) {
-        photosEl.classList.remove('hidden');
-        photosEl.innerHTML = book.karinaImages.map(img => `
-          <a href="${img}" target="_blank" class="block aspect-[4/3] rounded-xl overflow-hidden border border-zinc-200 bg-white group">
-            <img src="${img}" alt="知珉提及圖片" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-              onerror="this.parentElement.style.display='none'" />
-          </a>
-        `).join('');
-      } else {
-        photosEl.classList.add('hidden');
-      }
-
-      const exSection = document.getElementById('modalExcerptsSection');
-      const exList = document.getElementById('modalExcerptsList');
-      const exCount = document.getElementById('modalExcerptCount');
-      if (book.excerpts && book.excerpts.length > 0) {
-        exSection.classList.remove('hidden');
-        exCount.textContent = `共 ${book.excerpts.length} 則節錄`;
-        exList.innerHTML = book.excerpts.map(ex => `
-          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-xs space-y-2">
-            ${ex.chapter ? `<div class="text-xs text-zinc-400 tracking-wide">${ex.chapter}</div>` : ''}
-            <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed whitespace-pre-line">${ex.text}</p>
+        leftBody.innerHTML = `
+          <div class="titlepage-cover-stage">
+            <div class="titlepage-book-wrap">
+              ${renderPhysicalBookHTML(book, { allowShelfToggle: false })}
+            </div>
+            ${editionToggleHTML}
+            <div class="titlepage-heading">
+              <h2>${escapeHtml(book.title)}</h2>
+              ${book.originalTitle ? `<p>${escapeHtml(book.originalTitle)}</p>` : ''}
+            </div>
           </div>
-        `).join('');
-      } else {
-        exSection.classList.add('hidden');
-      }
+          ${book.note ? `<div class="note-box">${escapeHtml(book.note)}</div>` : ''}
+        `;
 
-      document.getElementById('detailModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
+        // 區分「借閱與電子書」與「出版及書店通路」（已由 sync-notion 去重，此處確保零重複網址）
+        const resources = book.resources || [];
+        const libraryAndEbooks = resources.filter((r) =>
+          /圖書館|電子書|readmoo|hyread|airiti|kyobo/i.test(r.label + r.url)
+        );
+        const bookstores = resources.filter((r) => !libraryAndEbooks.includes(r));
 
-    function closeDetailModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById('detailModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
+        const renderResourceRows = (items) =>
+          items
+            .map(
+              (r) => `
+              <a class="resource-link-row" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+                <span>${escapeHtml(r.label)}</span>
+                <span class="resource-domain">${escapeHtml(formatDomainLabel(r.url))} ↗</span>
+              </a>
+            `
+            )
+            .join('');
 
-    function openManageModal(editBookId = null) {
-      document.getElementById('manageModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      switchManageTab('form');
+        rightBody.innerHTML = `
+          <div class="colophon-card">
+            <h3 class="colophon-title">
+              <span>書誌資訊</span>
+              <span style="font-size:0.72rem;color:var(--ink-muted);font-weight:400;">${escapeHtml((book.tags || []).join(' · '))}</span>
+            </h3>
+            <dl class="colophon-dl">
+              <dt>著者／版本</dt>
+              <dd>${escapeHtml(book.author || '—')}</dd>
+              ${book.originalTitle ? `<dt>原文書名</dt><dd>${escapeHtml(book.originalTitle)}</dd>` : ''}
+              <dt>台灣出版</dt>
+              <dd>${escapeHtml(book.publisher?.name || '台灣已出版')}</dd>
+              <dt>知珉提及日</dt>
+              <dd>${escapeHtml(book.date || '—')}</dd>
+            </dl>
+          </div>
 
-      if (editBookId) {
-        const b = books.find(x => x.id === editBookId);
-        if (b) {
-          document.getElementById('formBookId').value = b.id;
-          document.getElementById('formTitle').value = b.title || '';
-          document.getElementById('formOriginalTitle').value = b.originalTitle || '';
-          document.getElementById('formAuthor').value = b.author || '';
-          document.getElementById('formDate').value = b.date || '';
-          document.getElementById('formTags').value = (b.tags || []).join(', ');
-          document.getElementById('formColor').value = b.spineColor || '#2D3A4B';
-          document.getElementById('formTextColor').value = b.textColor || '#FFFFFF';
-          document.getElementById('formCover').value = (b.covers || []).join(', ');
-          document.getElementById('formKarinaImgs').value = (b.karinaImages || []).join(', ');
-          document.getElementById('formSources').value = (b.sources || []).map(s => `${s.label}|${s.url}`).join('\n');
-          document.getElementById('formExcerpts').value = (b.excerpts || []).map(e => (e.chapter ? `【${e.chapter}】\n` : '') + e.text).join('\n---\n');
-          document.getElementById('btnDeleteBook').classList.remove('hidden');
+          ${
+            libraryAndEbooks.length > 0
+              ? `<h4 class="resource-group-title">圖書館借閱與電子書</h4>
+                 <div class="resource-list">${renderResourceRows(libraryAndEbooks)}</div>`
+              : ''
+          }
+
+          ${
+            bookstores.length > 0
+              ? `<h4 class="resource-group-title">出版與實體購書通路</h4>
+                 <div class="resource-list">${renderResourceRows(bookstores)}</div>`
+              : ''
+          }
+        `;
+
+        leftFolio.innerHTML = mobile
+          ? `<span>i · 扉頁</span><button type="button" class="page-turn-btn" onclick="setMobileLeaf(1)">書誌與借閱 →</button>`
+          : `<span>i</span><span>KARINA Library</span>`;
+        rightFolio.innerHTML = mobile
+          ? `<button type="button" class="page-turn-btn" onclick="setMobileLeaf(0)">← 返回書封</button><span>ii · 館藏卡</span>`
+          : `<span>${escapeHtml(shortTitle)}</span><span>ii</span>`;
+      } else if (activeTab === 'karina') {
+        syncMobileLeafVisibility(false);
+        leftHead.textContent = '知珉共讀紀錄';
+        leftSub.textContent = book.date || '';
+        rightHead.textContent = '提及影音・原出處與影像';
+        rightSub.textContent = `${(book.sources || []).length} 筆來源`;
+
+        const mentions = book.karinaMentions || [];
+        const mentionsHTML =
+          mentions.length > 0
+            ? mentions
+                .map(
+                  (m) => `
+                  <article class="quote-paper-card">
+                    <div class="quote-tag-row">
+                      <span>${escapeHtml(m.tag || book.date || '知珉分享')}</span>
+                      ${
+                        m.url
+                          ? `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener" style="color:var(--accent-moss);">原始連結 ↗</a>`
+                          : ''
+                      }
+                    </div>
+                    ${m.ko ? `<p class="quote-ko">「${escapeHtml(m.ko)}」</p>` : ''}
+                    ${m.zh ? `<p class="quote-zh">${escapeHtml(m.zh)}</p>` : ''}
+                  </article>
+                `
+                )
+                .join('')
+            : `<p style="font-size:0.82rem;color:var(--ink-muted);">此作品由知珉於影片或直播畫面中提及，詳見右側影音與畫面紀錄。</p>`;
+
+        leftBody.innerHTML = mentionsHTML;
+
+        // 右頁：完整保留 Notion 內所有影片（可內嵌播放含時間點）、專訪連結與截圖相簿（已去重）
+        const sourcesHTML = (book.sources || [])
+          .map((s, idx) => {
+            const videoKey = `${book.id}-yt-${idx}`;
+            const isPlaying = activeEmbedVideos.has(videoKey);
+            const startHint =
+              s.youtube?.startSeconds > 0
+                ? `（自動對準 ${Math.floor(s.youtube.startSeconds / 60)}:${String(s.youtube.startSeconds % 60).padStart(2, '0')} 片段）`
+                : '';
+
+            return `
+              <div class="media-card">
+                <div class="media-card-head">
+                  <div>
+                    <p class="media-card-title">${escapeHtml(s.label)}${escapeHtml(startHint)}</p>
+                    ${s.fullTitle ? `<p class="media-card-sub">${escapeHtml(s.fullTitle)}</p>` : ''}
+                  </div>
+                  ${
+                    s.url
+                      ? `<span class="resource-domain">${escapeHtml(formatDomainLabel(s.url))}</span>`
+                      : `<span class="resource-domain">Bubble 訊息</span>`
+                  }
+                </div>
+                ${
+                  s.url
+                    ? `
+                      <div class="media-actions">
+                        ${
+                          s.youtube
+                            ? `<button type="button" class="quiet-btn" onclick="toggleInlineVideo('${escapeHtml(videoKey)}')">
+                                 ${isPlaying ? '收合影片播放器' : '在書頁內播放影片'}
+                               </button>`
+                            : ''
+                        }
+                        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="quiet-btn">
+                          開啟原始出處 ↗
+                        </a>
+                      </div>
+                    `
+                    : ''
+                }
+                ${
+                  s.youtube && isPlaying
+                    ? `<div class="video-embed-box">
+                         <iframe src="${escapeHtml(s.youtube.embedUrl)}" title="${escapeHtml(s.label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                       </div>`
+                    : ''
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+        const photos = book.karinaImages || [];
+        const photosHTML =
+          photos.length > 0
+            ? `
+              <h4 class="resource-group-title">知珉提及畫面與截圖（點擊放大）</h4>
+              <div class="mention-gallery">
+                ${photos
+                  .map(
+                    (img, i) => `
+                    <button type="button" class="mention-photo-btn" onclick="openLightbox('${escapeHtml(img)}')" aria-label="放大檢視知珉提及截圖 ${i + 1}">
+                      <img src="${escapeHtml(img)}" alt="${escapeHtml(book.title)} 知珉提及截圖 ${i + 1}" />
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            `
+            : '';
+
+        rightBody.innerHTML = `${sourcesHTML}${photosHTML}`;
+
+        leftFolio.innerHTML = mobile
+          ? `<span>iii · 知珉原話</span><button type="button" class="page-turn-btn" onclick="setMobileLeaf(1)">影音與畫面截圖 →</button>`
+          : `<span>iii</span><span>知珉共讀</span>`;
+        rightFolio.innerHTML = mobile
+          ? `<button type="button" class="page-turn-btn" onclick="setMobileLeaf(0)">← 返回知珉原話</button><span>iv · 影音與截圖</span>`
+          : `<span>${escapeHtml(shortTitle)}</span><span>iv</span>`;
+      } else if (activeTab === 'excerpts') {
+        const excerpts = book.excerpts || [];
+        const total = excerpts.length;
+
+        if (total === 0) {
+          syncMobileLeafVisibility(true);
+          leftHead.textContent = '個人讀後節錄';
+          leftSub.textContent = shortTitle;
+          rightHead.textContent = '讀後筆記';
+          rightSub.textContent = '';
+
+          leftBody.innerHTML = `
+            <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;color:var(--ink-muted);">
+              <p style="margin:0;font-family:var(--font-serif);font-size:0.95rem;color:var(--ink-secondary);">此書目前尚無讀後節錄</p>
+              <p style="margin:8px 0 0;font-size:0.78rem;max-width:30ch;line-height:1.7;">當你在 Notion 頁面的「個人讀後節錄」補上新段落後，網站將會自動同步收錄至此書頁。</p>
+            </div>
+          `;
+          rightBody.innerHTML = '';
+          leftFolio.innerHTML = `<span>—</span><span>尚無節錄</span>`;
+          rightFolio.innerHTML = `<span>${escapeHtml(shortTitle)}</span><span>—</span>`;
+        } else if (mobile) {
+          // 手機版：一章節一頁，清爽翻閱
+          syncMobileLeafVisibility(true);
+          const idx = Math.max(0, Math.min(excerptSpreadIndex, total - 1));
+          const ex = excerpts[idx];
+
+          leftHead.textContent = `個人讀後節錄`;
+          leftSub.textContent = `${idx + 1} / ${total}`;
+
+          const tocChips = excerpts
+            .map((item, i) => {
+              const lbl = item.chapter || `節錄 ${i + 1}`;
+              return `<button type="button" class="chapter-pill" aria-current="${i === idx}" onclick="goToExcerptIndex(${i})">${escapeHtml(lbl)}</button>`;
+            })
+            .join('');
+
+          leftBody.innerHTML = `
+            <div class="chapter-toc-strip no-scrollbar">${tocChips}</div>
+            ${ex.chapter ? `<h3 class="excerpt-chapter-heading">${escapeHtml(ex.chapter)}</h3>` : ''}
+            <p class="excerpt-prose">${escapeHtml(ex.text)}</p>
+          `;
+
+          leftFolio.innerHTML = `
+            <button type="button" class="page-turn-btn" ${idx === 0 ? 'disabled' : ''} onclick="stepExcerptSpread(-1)">← 上一節</button>
+            <span>${idx + 1} / ${total}</span>
+            <button type="button" class="page-turn-btn" ${idx >= total - 1 ? 'disabled' : ''} onclick="stepExcerptSpread(1)">下一節 →</button>
+          `;
+        } else {
+          // 桌面版：真實雙頁對開小說體驗 (左頁第 N 篇、右頁第 N+1 篇)
+          syncMobileLeafVisibility(false);
+          const leftIdx = Math.max(0, Math.min(excerptSpreadIndex, total - 1));
+          const rightIdx = leftIdx + 1;
+          const leftEx = excerpts[leftIdx];
+          const rightEx = rightIdx < total ? excerpts[rightIdx] : null;
+
+          leftHead.textContent = '個人讀後節錄';
+          leftSub.textContent = leftEx.chapter || `節錄 ${leftIdx + 1}`;
+          rightHead.textContent = shortTitle;
+          rightSub.textContent = rightEx ? rightEx.chapter || `節錄 ${rightIdx + 1}` : '卷末餘白';
+
+          const tocChips = excerpts
+            .map((item, i) => {
+              const lbl = item.chapter || `節錄 ${i + 1}`;
+              const isCurrentSpread = i === leftIdx || i === rightIdx;
+              return `<button type="button" class="chapter-pill" aria-current="${isCurrentSpread}" onclick="goToExcerptIndex(${i})">${escapeHtml(lbl)}</button>`;
+            })
+            .join('');
+
+          leftBody.innerHTML = `
+            <div class="chapter-toc-strip no-scrollbar">${tocChips}</div>
+            ${leftEx.chapter ? `<h3 class="excerpt-chapter-heading">${escapeHtml(leftEx.chapter)}</h3>` : ''}
+            <p class="excerpt-prose">${escapeHtml(leftEx.text)}</p>
+          `;
+
+          if (rightEx) {
+            rightBody.innerHTML = `
+              ${rightEx.chapter ? `<h3 class="excerpt-chapter-heading">${escapeHtml(rightEx.chapter)}</h3>` : ''}
+              <p class="excerpt-prose">${escapeHtml(rightEx.text)}</p>
+            `;
+          } else {
+            rightBody.innerHTML = `
+              <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--ink-muted);font-family:var(--font-serif);font-size:0.82rem;">
+                <span>— 節錄卷末 —</span>
+              </div>
+            `;
+          }
+
+          leftFolio.innerHTML = `
+            <button type="button" class="page-turn-btn" ${leftIdx === 0 ? 'disabled' : ''} onclick="stepExcerptSpread(-1)">← 上一跨頁</button>
+            <span>第 ${leftIdx + 1} / ${total} 篇</span>
+          `;
+          rightFolio.innerHTML = `
+            <span>${rightEx ? `第 ${rightIdx + 1} / ${total} 篇` : ''}</span>
+            <button type="button" class="page-turn-btn" ${rightIdx >= total - 1 ? 'disabled' : ''} onclick="stepExcerptSpread(1)">下一跨頁 →</button>
+          `;
         }
-      } else {
-        resetForm();
+      }
+
+      if (animateTurn) {
+        triggerLeafAnimation();
       }
     }
 
-    function closeManageModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById('manageModal').classList.add('hidden');
-      document.body.style.overflow = '';
+    /* Lightbox 與同步狀態視窗 */
+    function openLightbox(src) {
+      const box = document.getElementById('imageLightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      box.classList.add('is-open');
     }
 
-    function switchManageTab(tab) {
-      const formEl = document.getElementById('bookForm');
-      const expEl = document.getElementById('exportSection');
-      const bForm = document.getElementById('tabBtnForm');
-      const bExp = document.getElementById('tabBtnExport');
-
-      if (tab === 'form') {
-        formEl.classList.remove('hidden');
-        expEl.classList.add('hidden');
-        bForm.className = 'pb-2.5 border-b-2 border-zinc-900 text-zinc-900';
-        bExp.className = 'pb-2.5 border-b-2 border-transparent text-zinc-400 hover:text-zinc-700';
-      } else {
-        formEl.classList.add('hidden');
-        expEl.classList.remove('hidden');
-        bExp.className = 'pb-2.5 border-b-2 border-zinc-900 text-zinc-900';
-        bForm.className = 'pb-2.5 border-b-2 border-transparent text-zinc-400 hover:text-zinc-700';
-      }
+    function closeLightbox() {
+      const box = document.getElementById('imageLightbox');
+      box.classList.remove('is-open');
+      document.getElementById('lightboxImg').src = '';
     }
 
-    function resetForm() {
-      document.getElementById('bookForm').reset();
-      document.getElementById('formBookId').value = '';
-      document.getElementById('formColor').value = '#2D3A4B';
-      document.getElementById('btnDeleteBook').classList.add('hidden');
+    function openSyncModal() {
+      applyLibraryMeta();
+      document.getElementById('syncModal').classList.add('is-open');
     }
 
-    function saveBookForm(e) {
-      e.preventDefault();
-      const id = document.getElementById('formBookId').value || ('book-' + Date.now());
-      const title = document.getElementById('formTitle').value.trim();
-      const originalTitle = document.getElementById('formOriginalTitle').value.trim();
-      const author = document.getElementById('formAuthor').value.trim();
-      const date = document.getElementById('formDate').value.trim();
-      const tags = document.getElementById('formTags').value.split(',').map(s => s.trim()).filter(Boolean);
-      const spineColor = document.getElementById('formColor').value;
-      const textColor = document.getElementById('formTextColor').value;
-      const covers = document.getElementById('formCover').value.split(',').map(s => s.trim()).filter(Boolean);
-      const karinaImages = document.getElementById('formKarinaImgs').value.split(',').map(s => s.trim()).filter(Boolean);
-
-      const sources = document.getElementById('formSources').value.split('\n').map(line => {
-        const parts = line.split('|');
-        if (parts.length >= 2) return { label: parts[0].trim(), url: parts.slice(1).join('|').trim() };
-        if (line.trim()) return { label: '相關連結', url: line.trim() };
-        return null;
-      }).filter(Boolean);
-
-      const excerpts = document.getElementById('formExcerpts').value.split('---').map(block => {
-        const trimmed = block.trim();
-        if (!trimmed) return null;
-        return { chapter: '', text: trimmed };
-      }).filter(Boolean);
-
-      const existingIdx = books.findIndex(b => b.id === id);
-      const existing = existingIdx >= 0 ? books[existingIdx] : {};
-
-      const bookData = {
-        ...existing,
-        id,
-        title,
-        originalTitle,
-        author,
-        date,
-        tags: tags.length ? tags : ['書籍'],
-        spineColor,
-        textColor,
-        covers,
-        karinaImages,
-        sources,
-        excerpts
-      };
-
-      if (existingIdx >= 0) {
-        books[existingIdx] = bookData;
-      } else {
-        books.unshift(bookData);
-      }
-
-      saveBooksToStorage();
-      renderAll();
-      closeManageModal();
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.remove('is-open');
     }
 
-    function deleteCurrentBook() {
-      const id = document.getElementById('formBookId').value;
-      if (!id) return;
-      if (confirm('確定要刪除這本書嗎？')) {
-        books = books.filter(b => b.id !== id);
-        saveBooksToStorage();
-        renderAll();
-        closeManageModal();
-      }
-    }
-
-    function downloadStandaloneHTML() {
-      const docClone = document.documentElement.cloneNode(true);
-      const scriptTags = docClone.querySelectorAll('script');
-      scriptTags.forEach(s => {
-        if (s.textContent.includes('const DEFAULT_BOOKS =')) {
-          s.textContent = s.textContent.replace(
-            /const DEFAULT_BOOKS = \[[\s\S]*?\];/,
-            `const DEFAULT_BOOKS = ${JSON.stringify(books, null, 2)};`
-          );
-        }
-      });
-      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
-    }
-
-    document.getElementById('searchInput').addEventListener('input', e => {
+    /* 搜尋與鍵盤翻頁事件 */
+    document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       document.getElementById('searchInputMobile').value = searchQuery;
       renderAll();
     });
-    document.getElementById('searchInputMobile').addEventListener('input', e => {
+
+    document.getElementById('searchInputMobile').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       document.getElementById('searchInput').value = searchQuery;
       renderAll();
     });
-    window.addEventListener('resize', () => {
-      if (currentView === 'shelf') renderShelfView(getFilteredBooks());
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('imageLightbox').classList.contains('is-open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (document.getElementById('syncModal').classList.contains('is-open')) {
+        if (e.key === 'Escape') closeSyncModal();
+        return;
+      }
+      if (!activeBookId) return;
+      if (e.key === 'Escape') {
+        closeBookReader();
+      } else if (e.key === 'ArrowRight' && activeTab === 'excerpts') {
+        stepExcerptSpread(1);
+      } else if (e.key === 'ArrowLeft' && activeTab === 'excerpts') {
+        stepExcerptSpread(-1);
+      }
     });
 
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (currentView === 'shelf') renderShelfView(getFilteredBooks());
+        if (activeBookId) renderOpenBookSpread(false);
+      }, 120);
+    });
+
+
+    const warmedMediaUrls = new Set();
+    function warmLibraryMediaCache() {
+      let vault = document.getElementById("mediaPreloadVault");
+      if (!vault) {
+        vault = document.createElement("div");
+        vault.id = "mediaPreloadVault";
+        vault.setAttribute("aria-hidden", "true");
+        vault.style.cssText = "position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";
+        document.body.appendChild(vault);
+      }
+      books.forEach((b) => {
+        [...(b.covers || []), ...(b.karinaImages || [])].forEach((url) => {
+          if (!url || warmedMediaUrls.has(url)) return;
+          warmedMediaUrls.add(url);
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = "";
+          vault.appendChild(img);
+        });
+      });
+    }
+
+    applyLibraryMeta();
+    warmLibraryMediaCache();
     renderAll();
+    loadLatestBooksJson();
   </script>
 </body>
 </html>

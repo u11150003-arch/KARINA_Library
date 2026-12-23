@@ -1,0 +1,40 @@
+name: Sync KARINA Library from Public Notion
+
+on:
+  schedule:
+    # Runs automatically every 6 hours to pull new books, videos, links, and cover images
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-notion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit tests
+        run: node --test tests/sync-notion.test.mjs
+
+      - name: Sync books and download images from public Notion database
+        run: node scripts/sync-notion.mjs
+
+      - name: Commit and push updates if Notion content changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ assets/ index.html
+          if git diff --staged --quiet; then
+            echo "No Notion updates found."
+          else
+            git commit -m "chore(notion): sync latest KARINA Library entries and media"
+            git push
+          fi
