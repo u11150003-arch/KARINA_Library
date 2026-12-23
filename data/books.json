@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T14:44:41.162Z",
+  "syncedAt": "2026-12-23T15:02:45.061Z",
   "notionUrl": "https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079",
   "title": "KARINA Library",
   "subtitle": "劉知珉閱讀專區｜陸續整理她曾閱覽過的作品",
@@ -211,6 +211,45 @@
       "notionUrl": "https://typical-silverfish-34e.notion.site/40d8ad958c938065a9bdeaa958e0ce33",
       "isoDate": "2026-02-09",
       "note": ""
+    },
+    {
+      "id": "book-43f8ad958c",
+      "notionId": "43f8ad95-8c93-803a-9b50-f73f94332968",
+      "notionUrl": "https://typical-silverfish-34e.notion.site/43f8ad958c93803a9b50f73f94332968",
+      "title": "朗夜",
+      "originalTitle": "밝은 밤",
+      "author": "崔恩榮 ／ 최은영",
+      "tags": [
+        "書籍",
+        "台灣出版"
+      ],
+      "date": "2026年1月21日",
+      "isoDate": "2026-01-21",
+      "spineColor": "#EAE5DC",
+      "textColor": "#252422",
+      "note": "",
+      "publisher": null,
+      "covers": [
+        "assets/covers/book-43f8ad958c-cover-1-52ace71b.webp",
+        "assets/covers/book-43f8ad958c-cover-2-00e5de7f.webp"
+      ],
+      "karinaImages": [],
+      "resources": [
+        {
+          "label": "馬可孛羅出版社",
+          "url": "https://www.books.com.tw/products/0010984853",
+          "category": "resource"
+        }
+      ],
+      "sources": [
+        {
+          "label": "https://www.esquirekorea.co.kr/article/1895614",
+          "url": "https://www.esquirekorea.co.kr/article/1895614",
+          "youtube": null
+        }
+      ],
+      "karinaMentions": [],
+      "excerpts": []
     },
     {
       "id": "book-po-box-110",
