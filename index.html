@@ -982,7 +982,7 @@
     .mini-photo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -1322,8 +1322,8 @@
 
     .mention-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
       margin-top: 8px;
     }
 
@@ -1333,8 +1333,8 @@
       border-radius: 8px;
       overflow: hidden;
       background: var(--bg-inset);
-      aspect-ratio: 4 / 3;
       cursor: zoom-in;
+      background: var(--bg-inset);
       display: block;
       width: 100%;
       transition: border-color 180ms ease, transform 180ms var(--ease-out);
@@ -1346,10 +1346,13 @@
       }
     }
     .mention-photo-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 52vh;
+      object-fit: contain;
       display: block;
+      margin: 0 auto;
     }
 
     /* 讀後節錄分頁閱讀 */
@@ -1609,15 +1612,6 @@
           <button id="btnCatalogView" type="button" class="seg-btn" aria-pressed="false" onclick="switchView('catalog')">藏書一覽</button>
         </div>
 
-        <button type="button" class="quiet-btn" onclick="openSyncModal()" title="檢視 Notion 自動同步狀態">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-            <path d="M16 16h5v5" />
-          </svg>
-          <span>Notion 同步</span>
-        </button>
       </div>
     </div>
   </header>
@@ -1631,7 +1625,7 @@
     <div class="collection-meta">
       <span>館藏 <strong id="statCount">0</strong> 冊</span>
       <span aria-hidden="true">·</span>
-      <span>點擊書本攤開閱讀</span>
+      <span>點擊書本閱讀</span>
     </div>
   </section>
 
@@ -1644,8 +1638,7 @@
     <div class="footer-inner">
       <div>KARINA Library｜劉知珉閱讀專區</div>
       <div class="footer-links">
-        <span id="footerSyncLabel">與 Notion 自動連動更新</span>
-        <a id="footerNotionLink" href="https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079" target="_blank" rel="noopener">前往 Notion 原始書庫</a>
+        <button type="button" class="quiet-btn" onclick="openAdminGate()" aria-label="管理者區">管理者區</button>
       </div>
     </div>
   </footer>
@@ -1693,29 +1686,31 @@
     <img id="lightboxImg" class="lightbox-img" src="" alt="知珉提及畫面預覽" />
   </div>
 
-  <!-- Notion 自動同步狀態說明視窗 -->
+  <!-- 管理者區（密碼驗證後才會顯示同步與外部連結） -->
   <div id="syncModal" class="sync-modal-backdrop" onclick="if(event.target===this)closeSyncModal()">
     <div class="sync-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <h3 style="margin:0;font-family:var(--font-serif);font-size:1.02rem;font-weight:600;">Notion 自動連動狀態</h3>
+        <h3 id="adminTitle" style="margin:0;font-family:var(--font-serif);font-size:1.02rem;font-weight:600;">管理者區</h3>
         <button type="button" class="page-turn-btn" onclick="closeSyncModal()" aria-label="關閉">關閉</button>
       </div>
-      <p style="margin:0 0 12px;font-size:0.81rem;color:var(--ink-secondary);line-height:1.75;">
-        本書庫透過 GitHub Actions 定時自動讀取公開 Notion 資料庫（<strong>劉知珉閱讀專區</strong>），同步新增的作品、影片連結、雙版本封面與知珉提及畫面，並保留既有讀後節錄。
-      </p>
-      <div class="colophon-card" style="margin-bottom:16px;">
-        <dl class="colophon-dl">
-          <dt>最近同步</dt>
-          <dd id="syncModalTime">讀取中…</dd>
-          <dt>目前館藏</dt>
-          <dd id="syncModalCount">0 冊</dd>
-          <dt>自動排程</dt>
-          <dd>每 6 小時自動檢查 Notion 更新（亦可於 GitHub Actions 手動即時觸發）</dd>
-        </dl>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
-        <a href="https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079" target="_blank" rel="noopener" class="quiet-btn">開啟 Notion 編輯書單</a>
-        <a href="https://github.com/u11150003-arch/KARINA_Library/actions" target="_blank" rel="noopener" class="quiet-btn">前往 GitHub Actions 立即同步</a>
+      <form id="adminGateForm" onsubmit="submitAdminPassword(event)" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="adminPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="請輸入管理密碼" aria-label="管理密碼" class="search-input" style="flex:1;min-width:160px;padding-left:14px;" />
+        <button type="submit" class="quiet-btn">進入</button>
+        <p id="adminError" style="flex-basis:100%;margin:0;font-size:0.78rem;color:#8a4b3f;min-height:1.2em;"></p>
+      </form>
+      <div id="adminPanel" style="display:none;">
+        <div class="colophon-card" style="margin-bottom:16px;">
+          <dl class="colophon-dl">
+            <dt>最近同步</dt>
+            <dd id="syncModalTime">讀取中…</dd>
+            <dt>目前館藏</dt>
+            <dd id="syncModalCount">0 冊</dd>
+            <dt>自動排程</dt>
+            <dd>每 6 小時自動檢查 Notion 更新</dd>
+          </dl>
+        </div>
+        <div id="adminLinks" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;"></div>
+        <p id="adminReloadMsg" style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-secondary);min-height:1.2em;"></p>
       </div>
     </div>
   </div>
@@ -2484,10 +2479,26 @@
     }
 
     /* 為每本書建立小書的翻閱頁面：優先放入知珉圖片，不足 3 頁或無圖片時精選讀後節錄短句，確保至少能翻 3 頁內頁 */
+    const imageDims = {};
+    function ensureImageDims(book) {
+      (book.karinaImages || []).forEach((src) => {
+        if (imageDims[src]) return;
+        const im = new Image();
+        im.onload = () => {
+          imageDims[src] = { w: im.naturalWidth, h: im.naturalHeight };
+          if (typeof activeBookId !== 'undefined' && activeBookId === book.id) renderOpenBookSpread();
+        };
+        im.src = resolveAsset(src);
+      });
+    }
+
     function getMiniBookInnerPages(book) {
+      ensureImageDims(book);
       const pages = [];
       const photos = book.karinaImages || [];
       photos.forEach((src, idx) => {
+        const d = imageDims[src];
+        if (!d || d.w / d.h < 0.6 || d.w / d.h > 1.05) return; // 只用不會被裁切的直式照片
         pages.push({
           type: 'photo',
           src,
@@ -2596,15 +2607,10 @@
       if (subEl && libraryMeta.subtitle) {
         subEl.textContent = libraryMeta.subtitle;
       }
-      const linkEl = document.getElementById('footerNotionLink');
-      if (linkEl && libraryMeta.notionUrl) {
-        linkEl.href = libraryMeta.notionUrl;
-      }
       if (libraryMeta.syncedAt) {
         const d = new Date(libraryMeta.syncedAt);
         if (!Number.isNaN(d.getTime())) {
           const formatted = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-          document.getElementById('footerSyncLabel').textContent = `Notion 自動同步於 ${formatted}`;
           document.getElementById('syncModalTime').textContent = d.toLocaleString('zh-TW', { hour12: false });
         }
       }
@@ -2640,7 +2646,7 @@
       bar.innerHTML = orderedTags
         .map((tag) => {
           const active = tag === selectedTag;
-          const label = tag === '全部' ? '全部藏書' : tag;
+          const label = tag === '全部' ? '全部館藏' : tag;
           return `<button type="button" class="filter-chip" aria-pressed="${active}" onclick="selectTag('${escapeHtml(tag)}')">${escapeHtml(label)}</button>`;
         })
         .join('');
@@ -2653,13 +2659,19 @@
 
     function renderPhysicalBookHTML(book, { allowShelfToggle = true } = {}) {
       const covers = book.covers || [];
-      const coverIdx = 0;
+      const coverIdx = activeCoverIndexByBook[book.id] || 0;
       const rawSrc = covers[coverIdx] || covers[0] || '';
       const activeSrc = resolveAsset(rawSrc);
       const hasDualCovers = covers.length > 1;
       const cleanAuthor = (book.author || '').split(/[／/]/)[0].trim();
 
-      const toggleBadge = '';
+      const toggleBadge =
+        allowShelfToggle && hasDualCovers
+          ? `<span role="button" tabindex="0" class="cover-edition-pill"
+               onclick="toggleBookEdition(event, '${escapeHtml(book.id)}')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){toggleBookEdition(event, '${escapeHtml(book.id)}')}"
+               title="切換台版／原版封面">${coverIdx === 0 ? '原版封' : '台版封'}</span>`
+          : '';
 
       return `
         <div class="physical-book" role="button" tabindex="0"
@@ -2690,7 +2702,7 @@
       const innerPages = getMiniBookInnerPages(book);
       const pageState = miniBookPageByBook[book.id] || 0;
       const covers = book.covers || [];
-      const coverIdx = 0;
+      const coverIdx = activeCoverIndexByBook[book.id] || 0;
       const activeSrc = resolveAsset(covers[coverIdx] || covers[0] || '');
       const cleanAuthor = (book.author || '').split(/[／/]/)[0].trim();
 
@@ -3192,8 +3204,16 @@
         syncMobileLeafVisibility(false);
 
         const covers = book.covers || [];
-        const coverIdx = 0;
-        const editionToggleHTML = '';
+        const coverIdx = activeCoverIndexByBook[book.id] || 0;
+        const editionToggleHTML =
+          covers.length > 1
+            ? `
+              <div class="edition-switcher" role="group" aria-label="切換書封版本">
+                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 0}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 0)">台灣譯本封面</button>
+                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 1}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 1)">韓／日原版封面</button>
+              </div>
+            `
+            : '';
 
         leftBody.innerHTML = `
           <div class="titlepage-cover-stage">
@@ -3422,13 +3442,58 @@
       document.getElementById('lightboxImg').src = '';
     }
 
-    function openSyncModal() {
+    const ADMIN_HASH = '12b408838e33f12bf8886792e6d44de0d9623e2bbf833b70f9f2e13fdf802706';
+    let adminUnlocked = false;
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function openAdminGate() {
       applyLibraryMeta();
       document.getElementById('syncModal').classList.add('is-open');
+      showAdminState();
+      if (!adminUnlocked) setTimeout(() => document.getElementById('adminPassword').focus(), 50);
+    }
+
+    function showAdminState() {
+      document.getElementById('adminGateForm').style.display = adminUnlocked ? 'none' : 'flex';
+      document.getElementById('adminPanel').style.display = adminUnlocked ? 'block' : 'none';
+    }
+
+    async function submitAdminPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPassword');
+      const ok = (await sha256Hex(input.value.trim())) === ADMIN_HASH;
+      input.value = '';
+      if (!ok) {
+        document.getElementById('adminError').textContent = '密碼不正確';
+        return;
+      }
+      adminUnlocked = true;
+      document.getElementById('adminError').textContent = '';
+      // 外部連結只在驗證後才建立，一般訪客的頁面中不會出現
+      const notionUrl = libraryMeta.notionUrl || '';
+      document.getElementById('adminLinks').innerHTML = `
+        <button type="button" class="quiet-btn" onclick="adminReloadData()">重新載入最新資料</button>
+        <a href="${escapeHtml(notionUrl)}" target="_blank" rel="noopener" class="quiet-btn">開啟 Notion 編輯書單</a>
+        <a href="https://github.com/u11150003-arch/KARINA_Library/actions/workflows/sync-notion.yml" target="_blank" rel="noopener" class="quiet-btn">立即從 Notion 同步</a>`;
+      showAdminState();
+    }
+
+    async function adminReloadData() {
+      const msg = document.getElementById('adminReloadMsg');
+      msg.textContent = '載入中…';
+      await loadLatestBooksJson();
+      applyLibraryMeta();
+      msg.textContent = `已載入最新資料，共 ${books.length} 冊。`;
     }
 
     function closeSyncModal() {
       document.getElementById('syncModal').classList.remove('is-open');
+      adminUnlocked = false;
+      document.getElementById('adminLinks').innerHTML = '';
     }
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
