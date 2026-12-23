@@ -154,7 +154,10 @@
             "videoId": "MUZUWMWviCM",
             "startSeconds": 0,
             "embedUrl": "https://www.youtube-nocookie.com/embed/MUZUWMWviCM",
-            "watchUrl": "https://www.youtube.com/watch?v=MUZUWMWviCM"
+            "watchUrl": "https://www.youtube.com/watch?v=MUZUWMWviCM",
+            "originalTitle": "😜성격 좋은 아가씨는 맞아요 💙 | KARINA Prada Uomo FW26 Fashion Show | katarinabluu-log",
+            "channel": "aespa",
+            "thumbnail": "assets/mentions/yt-MUZUWMWviCM.jpg"
           }
         },
         {
@@ -354,17 +357,14 @@
             "kind": "playlist",
             "playlistId": "PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0",
             "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0",
-            "watchUrl": "https://www.youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0"
+            "watchUrl": "https://www.youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0",
+            "originalTitle": "장도바리바리 Getaway and Go with Jangdobari💬 (Season 3 EP.8)",
+            "channel": "TEO 테오",
+            "thumbnail": "assets/mentions/yt-PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0.jpg"
           }
         }
       ],
-      "karinaMentions": [
-        {
-          "tag": "YouTube 提及",
-          "url": "https://youtube.com/playlist?list=PLWk6nxHc-4qZHGnQa6FuRWfr4vUV2d8a0&si=gdQ91yhPCli0bXqM",
-          "zh": "於 YouTube 推薦清單中提及崔恩榮短篇小說集《對我無害之人》。"
-        }
-      ],
+      "karinaMentions": [],
       "karinaImages": [
         "assets/mentions/book-harmless-to-me-mention-1-dbfc7472.webp"
       ],
@@ -454,17 +454,14 @@
             "videoId": "h2kyDRDsTYM",
             "startSeconds": 47,
             "embedUrl": "https://www.youtube-nocookie.com/embed/h2kyDRDsTYM?start=47",
-            "watchUrl": "https://www.youtube.com/watch?v=h2kyDRDsTYM&t=47s"
+            "watchUrl": "https://www.youtube.com/watch?v=h2kyDRDsTYM&t=47s",
+            "originalTitle": "[미방분] 좋아하는 게 왜 이렇게 많아? 카리나 캐리어 속 아이템 공개 | 장도바리바리 시즌3 EP.7",
+            "channel": "TEO 테오",
+            "thumbnail": "assets/mentions/yt-h2kyDRDsTYM.jpg"
           }
         }
       ],
-      "karinaMentions": [
-        {
-          "tag": "YouTube 畫面捕捉",
-          "url": "https://youtu.be/h2kyDRDsTYM?si=7IKWUx-4h-3QCEXh&t=47",
-          "zh": "於 YouTube 影片片段中手持閱讀《시선으로부터（奶奶的夏威夷祭祀）》。"
-        }
-      ],
+      "karinaMentions": [],
       "karinaImages": [
         "assets/mentions/book-grandma-hawaii-mention-1-f61cf383.webp",
         "assets/mentions/book-grandma-hawaii-mention-2-f6d16333.webp"
@@ -472,11 +469,11 @@
       "excerpts": [
         {
           "chapter": "p.62",
-          "text": "《普賢行願品》的第五大願「隨喜功德」總是令我感嘆不已。簡單來説，就是我們見到別人的善舉以及成就後，要發歡喜心，以歡喜心去隨喜他人。但人真的會有這種不嫉妒他人的心嗎？p62"
+          "text": "《普賢行願品》的第五大願「隨喜功德」總是令我感嘆不已。簡單來說，就是我們見到別人的善舉以及成就後，要發歡喜心，以歡喜心去隨喜他人。但人真的會有這種不嫉妒他人的心嗎？p62"
         },
         {
           "chapter": "p.102",
-          "text": "「大家大受打擊，覺得不可能，一定是哪裡出了問題，然後有人又嘗試了手沖的方法，結果味道完全不一樣，好喝得都要流淚了。最後發現，是那臺咖啡機的問題。早知道就該用手沖，白白浪費了咖啡豆。買咖啡豆的同事一臉驚慌失措，他的表情真是好笑。」\n\n「那臺機器很了不起啊。」\n\n「爲什麼這麼說？」\n\n「不同的咖啡豆都能做出相同的味道，可見它的恆定性有多了不起。」p102"
+          "text": "「大家大受打擊，覺得不可能，一定是哪裡出了問題，然後有人又嘗試了手沖的方法，結果味道完全不一樣，好喝得都要流淚了。最後發現，是那臺咖啡機的問題。早知道就該用手沖，白白浪費了咖啡豆。買咖啡豆的同事一臉驚慌失措，他的表情真是好笑。」\n\n「那臺機器很了不起啊。」\n\n「為什麼這麼說？」\n\n「不同的咖啡豆都能做出相同的味道，可見它的恆定性有多了不起。」p102"
         },
         {
           "chapter": "p.104",
