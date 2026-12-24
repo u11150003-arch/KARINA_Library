@@ -5,7 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KARINA Library｜劉知珉閱讀專區</title>
   <meta name="description" content="KARINA Library 劉知珉閱讀專區 — 陸續整理她曾閱覽過的書籍與作品，包含雙版本書封、知珉提及出處與讀後節錄。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23252422' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19'/%3E%3Cpath d='M8 7h6'/%3E%3Cpath d='M8 11h4'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F5F2EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KARINA Library" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KARINA Library｜劉知珉閱讀專區" />
+  <meta property="og:description" content="陸續整理劉知珉曾閱覽過的書籍與作品，包含雙版本書封、提及出處與讀後節錄。" />
+  <meta property="og:url" content="https://u11150003-arch.github.io/KARINA_Library/" />
+  <meta property="og:image" content="https://u11150003-arch.github.io/KARINA_Library/assets/icons/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KARINA Library｜劉知珉閱讀專區" />
+  <meta name="twitter:description" content="陸續整理劉知珉曾閱覽過的書籍與作品，包含雙版本書封、提及出處與讀後節錄。" />
+  <meta name="twitter:image" content="https://u11150003-arch.github.io/KARINA_Library/assets/icons/og-cover.jpg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Carme&family=Chocolate+Classical+Sans&family=Gothic+A1:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1358,10 +1376,10 @@
     /* 讀後節錄分頁閱讀 */
     .chapter-toc-strip {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      max-width: 100%;
-      overflow-x: auto;
+      width: 100%;
       padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border-hairline);
@@ -1378,6 +1396,12 @@
       white-space: nowrap;
       cursor: pointer;
       transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .chapter-pill:hover {
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+      }
     }
     .chapter-pill[aria-current="true"] {
       background: var(--accent-moss);
@@ -1585,13 +1609,6 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19" />
-            <path d="M8 7h6" />
-            <path d="M8 11h4" />
-          </svg>
-        </div>
         <div class="brand-titles">
           <h1>KARINA Library</h1>
           <p id="librarySubtitle" class="brand-subtitle">劉知珉閱讀專區｜陸續整理她曾閱覽過的作品</p>
@@ -1718,7 +1735,7 @@
   <script>
     /* __NOTION_DATA_START__ */
     const FALLBACK_LIBRARY_DATA = {
-  "syncedAt": "2026-12-23T18:42:18.900Z",
+  "syncedAt": "2026-12-24T03:53:53.952Z",
   "notionUrl": "https://typical-silverfish-34e.notion.site/KARINA-Library-3f88ad958c938009a32ccf6cb0786079",
   "title": "KARINA Library",
   "subtitle": "劉知珉閱讀專區｜陸續整理她曾閱覽過的作品",
@@ -2581,12 +2598,34 @@
           }
         }
 
-        // 若該書尚無長篇節錄（如《其中一句是謊言》），補上書誌精選頁確保至少可翻 3 頁
+        // 若該書尚無長篇節錄（如《其中一句是謊言》、《朗夜》），補上書誌精選頁確保至少可翻 3 頁
         snippetPool.push({
           type: 'quote',
           text: `《${book.title}》${book.originalTitle ? `\n${book.originalTitle}` : ''}\n${book.author || ''}`,
           chapter: book.date || '館藏書誌',
         });
+        if (book.publisher?.label || (book.resources && book.resources[0]?.label)) {
+          snippetPool.push({
+            type: 'quote',
+            text: `台灣出版與館藏通路\n${book.publisher?.label || book.resources[0]?.label}`,
+            chapter: (book.tags || []).join(' · ') || '館藏資訊',
+          });
+        }
+        if (book.sources && book.sources[0]) {
+          const srcLabel = formatDomainLabel(book.sources[0].url) || book.sources[0].label || '知珉提及出處';
+          snippetPool.push({
+            type: 'quote',
+            text: `知珉提及出處\n${srcLabel}${book.date ? `\n${book.date}` : ''}`,
+            chapter: '知珉共讀',
+          });
+        }
+        while (snippetPool.length < 3) {
+          snippetPool.push({
+            type: 'quote',
+            text: `劉知珉閱讀專區館藏\n《${book.title}》`,
+            chapter: 'KARINA Library',
+          });
+        }
 
         let sIdx = 0;
         while (pages.length < 3 && sIdx < snippetPool.length) {
@@ -2696,21 +2735,12 @@
       renderAll();
     }
 
-    function renderPhysicalBookHTML(book, { allowShelfToggle = true } = {}) {
+    function renderPhysicalBookHTML(book) {
       const covers = book.covers || [];
       const coverIdx = activeCoverIndexByBook[book.id] || 0;
       const rawSrc = covers[coverIdx] || covers[0] || '';
       const activeSrc = resolveAsset(rawSrc);
-      const hasDualCovers = covers.length > 1;
       const cleanAuthor = (book.author || '').split(/[／/]/)[0].trim();
-
-      const toggleBadge =
-        allowShelfToggle && hasDualCovers
-          ? `<span role="button" tabindex="0" class="cover-edition-pill"
-               onclick="toggleBookEdition(event, '${escapeHtml(book.id)}')"
-               onkeydown="if(event.key==='Enter'||event.key===' '){toggleBookEdition(event, '${escapeHtml(book.id)}')}"
-               title="切換台版／原版封面">${coverIdx === 0 ? '原版封' : '台版封'}</span>`
-          : '';
 
       return `
         <div class="physical-book" role="button" tabindex="0"
@@ -2732,7 +2762,6 @@
               </div>
             </div>
           </div>
-          ${toggleBadge}
         </div>
       `;
     }
@@ -3249,7 +3278,7 @@
             ? `
               <div class="edition-switcher" role="group" aria-label="切換書封版本">
                 <button type="button" class="edition-btn" aria-pressed="${coverIdx === 0}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 0)">台灣譯本封面</button>
-                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 1}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 1)">韓／日原版封面</button>
+                <button type="button" class="edition-btn" aria-pressed="${coverIdx === 1}" onclick="setBookEdition(event, '${escapeHtml(book.id)}', 1)">原版封面</button>
               </div>
             `
             : '';
